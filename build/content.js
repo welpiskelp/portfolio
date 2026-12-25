@@ -66,6 +66,8 @@ export function loadContent(root, { drafts = false } = {}) {
 
   let tools = []; const toolFile = path.join(root, 'content', 'tools.json');
   if (isFile(toolFile)) { try { tools = Object.entries(JSON.parse(fs.readFileSync(toolFile, 'utf8'))).map(([name, list]) => ({ name, tools: [...list] })); } catch (e) { fail(toolFile, `not valid. ${e.message}`); } }
+  let site = {}; const siteFile = path.join(root, 'content', 'site.json');
+  if (!isFile(siteFile)) fail(siteFile, 'file not found'); else { try { site = JSON.parse(fs.readFileSync(siteFile, 'utf8').replace(/^\uFEFF/, '')); } catch (e) { fail(siteFile, `not valid JSON. ${e.message}`); } if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(site?.email ?? '')) fail(siteFile, '"email" is missing or is not an email address'); for (const k of ['github', 'linkedin']) if (site?.[k] && !/^https:\/\//.test(site[k])) fail(siteFile, `"${k}" must start with https://`); }
   if (problems.length) throw new ContentError(problems);
 
   const shown = list => list.filter(x => drafts || !x.draft), time = x => x.date ? +new Date(x.date) : Infinity;
@@ -74,5 +76,5 @@ export function loadContent(root, { drafts = false } = {}) {
   /* A tool that is not in tools.json still gets a card */
   const filed = new Set(tools.flatMap(g => g.tools)), extra = [...new Set(live.flatMap(p => p.tools))].filter(t => !filed.has(t));
   if (extra.length) tools.push({ name: 'Other tools', tools: extra });
-  return { projects: live, entries: shown(entries).sort(newest), tools };
+  return { projects: live, entries: shown(entries).sort(newest), tools, site };
 }

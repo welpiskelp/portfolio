@@ -14,7 +14,7 @@ export const day = s => { const [y, m, d] = s.slice(0, 10).split('-').map(Number
 export const moment = s => { const z = s.match(/(Z|[+-]\d\d:\d\d)$/)[0]; return `${day(s)}, ${s.slice(11, 16)} UTC${z === 'Z' ? '' : z}`; };
 
 export function createRenderer({ root, base, content }) {
-  const { projects, entries, tools } = content, url = p => base + p;
+  const { projects, entries, tools, site } = content, url = p => base + p;
   const rel = f => path.relative(root, f).split(path.sep).join('/');
   const template = name => fs.readFileSync(path.join(root, 'src/pages', name), 'utf8');
   const fill = (html, file, values) => html.replace(/\{\{([\w-]+)\}\}/g, (all, k) => { if (!(k in values)) throw new ContentError([`${rel(file)}: unknown placeholder ${all}. Use one of ${Object.keys(values).map(v => `{{${v}}}`).join(', ')}`]); return values[k]; });
@@ -52,8 +52,7 @@ export function createRenderer({ root, base, content }) {
 
   /* ---------- Shared frame ---------- */
   function shell({ title, description, script, body, main, here, skip }) {
-    const home = here === 'home', at = id => home ? `#${id}` : url(`#${id}`);
-    const nav = [['Power', home ? '#init' : url('')], ['Archive', home ? '#archive' : url('projects/'), 'projects'], ['Laboratory', at('lab')], ['Transmitter', at('transmission')], ['Notes', url('blog/'), 'blog']];
+    const nav = [['Home', '', 'home'], ['Projects', 'projects/', 'projects'], ['Blog', 'blog/', 'blog'], ['Reach Out', 'reach-out/', 'reach-out']];
     return `<!doctype html>
 <html lang="en">
 <head>
@@ -69,7 +68,7 @@ export function createRenderer({ root, base, content }) {
 </head>
 <body${body ? ` class="${body}"` : ''}>
   <a class="skip" href="#${skip[0]}">${skip[1]}</a>
-  <nav class="annun" aria-label="Facility systems">${nav.map(([t, h, k]) => `<a${home ? (k === 'blog' ? ' class="room-link"' : '') : k === here ? '' : ' class="lit"'} href="${h}"${k && k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <nav class="annun" aria-label="Main">${nav.map(([t, h, k]) => `<a href="${url(h)}"${k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 
 ${main}
   <div class="grain" aria-hidden="true"></div>
@@ -82,11 +81,15 @@ ${main}
   const card = (p, i, n) => `<article class="card" style="--i:${i % 3};--s:${(i * 2 / Math.max(2, n - 1)).toFixed(3)};--c:${i % 2 ? '#dccb9f' : '#e8dcb9'}"><div class="tab" aria-hidden="true">${esc(p.title)}</div><div class="body"><div class="txt"><h3><a href="${url(`projects/${p.slug}/`)}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p><dl>${p.fact ? `<div><dt>${esc(p.fact.label)}</dt><dd>${esc(p.fact.text)}</dd></div>` : ''}<div><dt>Built with</dt><dd>${esc(p.builtWith ?? p.tools.join(', '))}</dd></div></dl></div>${picture(p, p.image, p.imageAlt)}${p.stamp ? `<span class="stamp">${esc(p.stamp)}</span>` : ''}</div></article>`;
   const cards = () => projects.map((p, i) => card(p, i, projects.length)).join('\n');
 
+  /* The drawer, with every card in it */
   function projectList() {
-    return shell({ title: 'Research archive. Research Facility 001', description: 'Every experiment in Aarush’s research archive.', script: 'projects', body: 'archive-room', here: 'projects', skip: ['files', 'Skip to the projects'],
-      main: `  <main class="files" id="files">
-    <h1>Research archive</h1>
-    ${projects.length ? `<div class="sheets">${cards()}</div>` : '<p>No experiments on file yet.</p>'}
+    const n = projects.length;
+    return shell({ title: 'Projects. Research Facility 001', description: 'Every experiment in Aarush’s research archive.', script: 'projects', body: 'archive-room', here: 'projects', skip: ['archive', 'Skip to the projects'],
+      main: `  <main id="archive">
+    <div class="arc-pin">
+      <div class="arc-head"><h1>Research archive</h1><p>${n ? 'Experiments, pulled from the drawer. Open one to read the full file.' : 'No experiments on file yet.'}</p><div class="tabs js-only" role="group" aria-label="Go to an experiment"></div></div>
+      <div class="drawer"><div class="cards">${cards()}</div><div class="front" aria-hidden="true"><span class="label">Experiments${n > 1 ? ` <br>001 to ${String(n).padStart(3, '0')}` : ''}</span><span class="pull"></span></div></div>
+    </div>
   </main>` });
   }
   function project(p) {
@@ -148,11 +151,30 @@ ${main}
   }
 
   /* ---------- Home ---------- */
+  /* Both lists are newest first, so the latest is always the first one */
+  const latestProject = () => projects.length ? `  <section id="latest-project">
+    <div class="arc-pin">
+      <div class="arc-head"><h2>Latest project</h2><p>The newest file in the drawer. <a href="${url('projects/')}">See all projects</a></p></div>
+      <div class="drawer one"><div class="cards">${card(projects[0], 0, 1)}</div><div class="front" aria-hidden="true"><span class="label">Research <br>archive</span><span class="pull"></span></div></div>
+    </div>
+  </section>` : '';
+  function latestBlog() {
+    const e = entries[0];
+    const frame = e ? `${e.thumbnail ? `<img src="${esc(asset(e, e.thumbnail))}" alt="${esc(e.thumbnailAlt)}">` : ''}<div><h3><a href="${link(e)}">${esc(e.title)}</a></h3><p>${esc(e.description)}</p><p class="film-by">${e.topic ? `${esc(e.topic)}. ` : ''}${esc(info(e))}</p></div>` : '<div><h3>Still developing</h3><p>The first entry isn’t published yet.</p></div>';
+    return `  <section id="latest-blog">
+    <header class="lab-head"><h2>Latest blog</h2><p>The newest frame on the roll. <a href="${url('blog/')}">${e ? 'See all entries' : 'Go to the blog'}</a></p></header>
+    <div class="film"><i aria-hidden="true"></i><article class="frame${e ? '' : ' blank'}">${frame}</article><i aria-hidden="true"></i></div>
+  </section>`;
+  }
+  const transmitter = heading => fill(template('transmitter.html'), path.join(root, 'src/pages/transmitter.html'), {
+    heading, email: esc(site.email),
+    links: [[`mailto:${site.email}`, site.email], [site.github, 'GitHub'], [site.linkedin, 'LinkedIn']].filter(([h]) => h).map(([h, t]) => `<a href="${esc(h)}">${esc(t)}</a>`).join(''),
+  }).trimEnd();
+  const reachOut = () => shell({ title: 'Reach Out. Research Facility 001', description: 'Send Aarush a message.', script: 'reach-out', body: 'reach', here: 'reach-out', skip: ['transmission', 'Skip to the message form'], main: `  <main>\n${transmitter('h1')}\n  </main>` });
+
   function home() {
-    const n = projects.length, no = i => String(i).padStart(3, '0');
     const main = fill(template('home.html'), path.join(root, 'src/pages/home.html'), {
-      cards: cards(), projects: url('projects/'), blog: url('blog/'),
-      'drawer-label': n > 1 ? `Experiments <br>001 to ${no(n)}` : 'Experiments',
+      'latest-project': latestProject(), 'latest-blog': latestBlog(), transmitter: transmitter('h2'),
       interests: `<ul class="no-js">${INTERESTS.map(i => `<li>${esc(i[1])}</li>`).join('')}</ul>`,
       phases: `<dl class="no-js">${PHASES.map(([name, who, text]) => `<div><dt>${name}, ${esc(who)}</dt><dd>${text}</dd></div>`).join('')}</dl>`,
       tools: `<dl class="no-js">${tools.map(g => `<div><dt>${esc(g.name)}</dt><dd>${esc(g.tools.join(', '))}</dd></div>`).join('')}</dl>`,
@@ -162,7 +184,7 @@ ${main}
 
   /* Page file -> function that writes it */
   return new Map([
-    ['index.html', home], ['projects/index.html', projectList], ['blog/index.html', blogList],
+    ['index.html', home], ['projects/index.html', projectList], ['blog/index.html', blogList], ['reach-out/index.html', reachOut],
     ...projects.map(p => [`projects/${p.slug}/index.html`, () => project(p)]),
     ...entries.map(e => [`blog/${e.slug}/index.html`, () => entry(e)]),
   ]);

@@ -1,6 +1,8 @@
 // The archive drawer. The cards are already in the page; this pulls them out as you scroll.
 import { gsap } from 'gsap';
-import { $, $$, reduced, clamp } from '../lib/dom.js';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import './lib/scroll.js';
+import { $, $$, reduced, clamp } from './lib/dom.js';
 
 const tabs = $('.tabs'), cards = $$('.card');
 cards.forEach((c, i) => {
@@ -8,9 +10,9 @@ cards.forEach((c, i) => {
   b.onclick = () => { if (reduced) return setTab(i), c.scrollIntoView({ block: 'center' }); const st = arcT.scrollTrigger; scrollTo({ top: st.start + (st.end - st.start) * ((i + .74) / arcT.duration()), behavior: 'smooth' }); };
 });
 const tb = $$('button', tabs), setTab = i => tb.forEach((b, j) => b.toggleAttribute('aria-current', i === j)); setTab(0);
-export let arcT = null;
+let arcT = null;
 if (!reduced && cards.length) {
-  arcT = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#archive', start: 'top top', end: '+=320%', pin: '.arc-pin', scrub: .5, onUpdate: s => arcT && setTab(clamp(0, cards.length - 1, Math.floor(s.progress * arcT.duration() + .1))) } });
+  arcT = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#archive', start: 'top top', end: `+=${cards.length * 107}%`, pin: '.arc-pin', scrub: .5, onUpdate: s => arcT && setTab(clamp(0, cards.length - 1, Math.floor(s.progress * arcT.duration() + .1))) } });
   cards.forEach((c, i) => {
     const ln = $$('[data-d]', c), lines = ln.length > 0; if (lines) gsap.set(ln, { strokeDasharray: '1 1', strokeDashoffset: 1 });
     if (i) arcT.fromTo(c, { yPercent: 112, rotationX: -38 }, { yPercent: 0, rotationX: 0, duration: .42, ease: 'power2.out' }, i - .22);
@@ -21,3 +23,7 @@ if (!reduced && cards.length) {
   arcT.to({}, { duration: .12 });
   gsap.from('.drawer', { yPercent: 45, ease: 'none', scrollTrigger: { trigger: '#archive', start: 'top bottom', end: 'top top', scrub: true } });
 }
+
+/* Tabbing to a card that is still in the drawer, or covered, brings it to the front */
+cards.forEach((c, i) => c.addEventListener('focusin', e => { if (!arcT || !e.target.matches(':focus-visible')) return; const st = arcT.scrollTrigger; scrollTo({ top: st.start + (st.end - st.start) * ((i + .74) / arcT.duration()), behavior: 'instant' }); }));
+document.fonts.ready.then(() => ScrollTrigger.refresh());

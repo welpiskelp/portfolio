@@ -32,11 +32,11 @@
 - [x] Drafts appear in development and are absent from the built site
 - [x] Every page opens directly at its address and is readable with JavaScript off
 
-## Phase 2: Shared shell, Home and Reach Out (FR-01, 02, 19, 21 to 25, 31, 32)
+## Phase 2: Shared shell, Home and Reach Out (FR-01, 02, 19, 21 to 25, 31, 32) (done, 25 December 2026)
 **Needed before entry**
 - [x] Phase 1 passed
-- [ ] GitHub and LinkedIn addresses, or a decision to leave those links out
-- [ ] Images for the slide viewer (the current three can stay)
+- [x] GitHub and LinkedIn addresses, kept in `content/site.json`
+- [x] Images for the slide viewer: nine, from the `images` folder
 
 **Work**
 - Put the annunciator bar on every page: Home, Projects, Blog, Reach Out.
@@ -45,14 +45,14 @@
 - Build Reach Out, replace the placeholder email address, and remove the credit for a NASA photo no longer used.
 
 **Exit check**
-- [ ] The current page is lit in the bar on every page
-- [ ] Changing a date changes Latest Project and Latest Blog, and Home still works with no published entries
-- [ ] All four lab widgets match the prototype by mouse, touch and keyboard
-- [ ] Transmit opens an email to the approved address, and no phone number appears in the built site
+- [x] The current page is lit in the bar on every page
+- [x] Changing a date changes Latest Project and Latest Blog, and Home still works with no published entries
+- [x] All four lab widgets match the prototype by mouse, touch and keyboard
+- [x] Transmit opens an email to the approved address, and no phone number appears in the built site
 
 ## Phase 3: Projects (FR-03, 04, 15, 16)
 **Needed before entry**
-- [ ] Phase 2 passed
+- [x] Phase 2 passed
 - [ ] For Tracktion, SkillSync and ROP Detection: real date, confirmed tools and results, one main image, and gallery images you may publish
 
 **Work**
@@ -65,7 +65,7 @@
 
 ## Phase 4: Blog and Mars log (FR-05 to 08, 10, 26 to 28; NFR-06)
 **Needed before entry**
-- [ ] Phase 2 passed (this phase can run before Phase 3)
+- [x] Phase 2 passed (this phase can run before Phase 3)
 - [ ] At least one entry you approve for publication, with its date and time. All three posts are drafts, so without one the live blog is empty and Sol 1 is undefined
 - [ ] A thumbnail for each published entry
 

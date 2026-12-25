@@ -13,7 +13,8 @@ const ENTRY = '---\ntitle: "Day one: it works"\ndescription: A first entry.\ndat
 /* A throwaway site with one good project and one good entry, then whatever the test changes */
 function site(t, files = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-')); t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  const all = { 'src/pages/home.html': '<main>{{cards}}</main>', 'content/tools.json': '{"Programming":["Python"]}',
+  const all = { ...Object.fromEntries(['home', 'transmitter'].map(n => [`src/pages/${n}.html`, fs.readFileSync(path.join(repo, `src/pages/${n}.html`), 'utf8')])), 'content/site.json': '{"email":"me@example.org","github":"https://github.com/me"}',
+    'content/tools.json': '{"Programming":["Python"]}',
     'content/projects/test-rig/project.json': JSON.stringify(PROJECT), 'content/projects/test-rig/index.html': '<h1>{{title}}</h1>{{image}}{{tools}}', 'content/projects/test-rig/images/main.png': 'x',
     'content/blog/day-one/index.md': ENTRY, ...files };
   for (const [f, s] of Object.entries(all)) { if (s === null) continue; fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), s); }
@@ -28,7 +29,7 @@ test('the real content folder is valid', () => { for (const drafts of [true, fal
 
 test('a new folder creates its page and its listing', t => {
   const p = pages(site(t));
-  assert.deepEqual([...p.keys()], ['index.html', 'projects/index.html', 'blog/index.html', 'projects/test-rig/index.html', 'blog/day-one/index.html']);
+  assert.deepEqual([...p.keys()], ['index.html', 'projects/index.html', 'blog/index.html', 'reach-out/index.html', 'projects/test-rig/index.html', 'blog/day-one/index.html']);
   assert.match(p.get('projects/index.html')(), /href="\/portfolio\/projects\/test-rig\/"/);
   assert.match(p.get('blog/index.html')(), /href="\/portfolio\/blog\/day-one\/"/);
   assert.match(p.get('projects/test-rig/index.html')(), /<li>Forth<\/li>/);
@@ -69,4 +70,27 @@ test('entries are newest first, across time zones', t => {
 test('images and links in an entry point at real addresses', t => {
   const html = pages(site(t, { ...entry('Hello.', '![A cat](images/my%20cat.jpg#right "Say \\"hi\\"")\n\n[Rig](/projects/test-rig/)'), 'content/blog/day-one/images/my cat.jpg': 'x' })).get('blog/day-one/index.html')();
   assert.match(html, /<figure class="photo right"><img src="\/content\/blog\/day-one\/images\/my%20cat\.jpg" alt="A cat"/); assert.match(html, /href="\/portfolio\/projects\/test-rig\/"/);
+});
+
+const part = (html, id) => html.match(new RegExp(`<section id="${id}">[\\s\\S]*?</section>`))?.[0] ?? '';
+test('every page has the same four labels, with the current one marked', t => {
+  for (const [f, make] of pages(site(t))) {
+    const nav = make().match(/<nav class="annun"[\s\S]*?<\/nav>/)[0], at = { index: 'Home', projects: 'Projects', blog: 'Blog', 'reach-out': 'Reach Out' }[f.split(/[/.]/)[0]];
+    assert.deepEqual([...nav.matchAll(/>([^<]+)<\/a>/g)].map(m => m[1]), ['Home', 'Projects', 'Blog', 'Reach Out']);
+    assert.deepEqual([...nav.matchAll(/aria-current="page">([^<]+)/g)].map(m => m[1]), [at], f);
+  }
+});
+test('Home shows the newest project and entry, and follows a changed date', t => {
+  const more = d => ({ 'content/projects/newer/project.json': JSON.stringify({ ...PROJECT, title: 'Newer rig', date: d }), 'content/projects/newer/index.html': 'x', 'content/projects/newer/images/main.png': 'x', 'content/blog/newer/index.md': ENTRY.replace('Day one: it works', 'Newer entry').replace('2026-01-31', d) });
+  const at = d => { const h = pages(site(t, more(d))).get('index.html')(); return [part(h, 'latest-project'), part(h, 'latest-blog')]; };
+  const [p, b] = at('2026-03-01'); assert.match(p, /Newer rig/); assert.doesNotMatch(p, /Test rig/); assert.match(b, /Newer entry/);
+  const [q, c] = at('2025-03-01'); assert.match(q, /Test rig/); assert.doesNotMatch(q, /Newer rig/); assert.match(c, /Day one/);
+});
+test('Home works with nothing published', t => {
+  const root = site(t, { ...entry('---\nHello', 'draft: true\n---\nHello'), ...project({ draft: true }) }), h = pages(root).get('index.html')();
+  assert.match(part(h, 'latest-blog'), /isn’t published yet/); assert.equal(part(h, 'latest-project'), ''); assert.match(pages(root).get('projects/index.html')(), /No experiments on file yet/);
+});
+test('the contact address comes from site.json, and a bad one stops the build', t => {
+  const p = pages(site(t)); for (const f of ['index.html', 'reach-out/index.html']) { assert.match(p.get(f)(), /data-to="me@example\.org"/); assert.match(p.get(f)(), /href="mailto:me@example\.org"/); assert.doesNotMatch(p.get(f)(), /LinkedIn/); }
+  stops(t, { 'content/site.json': '{}' }, /content\/site\.json: "email"/);
 });

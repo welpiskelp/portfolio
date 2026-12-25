@@ -6,7 +6,7 @@
           <div class="pic">
             <h1>RESEARCH FACILITY 001</h1>
             <pre class="boot" aria-hidden="true"></pre>
-            <div class="intro"><p>Aarush, resident researcher. I build software to find things out: who should mentor whom, when a train should wait, what a retina can show.</p><p class="prompt">Scroll down to open the archive<i></i></p></div>
+            <div class="intro"><p>Aarush, resident researcher. I build software to find things out: who should mentor whom, when a train should wait, what a retina can show.</p><p class="prompt">Scroll down to see my latest work<i></i></p></div>
           </div>
           <div class="beam" aria-hidden="true"></div><div class="glass" aria-hidden="true"></div>
         </div></div>
@@ -20,12 +20,9 @@
     </div>
   </section>
 
-  <section id="archive">
-    <div class="arc-pin">
-      <div class="arc-head"><h2>Research archive</h2><p>Experiments, pulled from the drawer. <a href="{{projects}}">Open the full archive</a></p><div class="tabs js-only" role="group" aria-label="Go to an experiment"></div></div>
-      <div class="drawer"><div class="cards">{{cards}}</div><div class="front" aria-hidden="true"><span class="label">{{drawer-label}}</span><span class="pull"></span></div></div>
-    </div>
-  </section>
+{{latest-project}}
+
+{{latest-blog}}
 
   <section id="lab">
     <header class="lab-head"><h2>Laboratory</h2><p>The instruments I use, and the things I point them at. Everything here turns or drags.</p></header>
@@ -40,28 +37,11 @@
         <div class="fl-paper"><canvas aria-hidden="true"></canvas></div>
         <div class="fl-side"><h3>Flight recorder</h3><p class="fl-read"><b class="fl-alt"></b><span class="fl-time"></span></p><div class="fl-note"></div>{{phases}}</div>
         <div class="fl-ctl"><div class="fl-ph" role="group" aria-label="Flight phases"></div><label>Pull the paper<input type="range" min="0" max="1000" step="10" value="0" /></label><button type="button" class="fl-go">Fly it again</button></div>
-        <p class="fl-cap">The peak is from the real flight. The curve is a simulation drawn to match it.</p>
+        <p class="fl-cap">Measured: the 997.77 m peak, from the real flight. Simulated: the rest of the altitude curve, the speed and the times.</p>
       </div>
       <div class="unit index"><h3>Tool index</h3>{{tools}}<p class="ix-lead js-only">Pick a project to see its tools, or a tool to see where I used it.</p><div class="ix-pr" role="group" aria-label="Projects"></div><div class="ix-files"></div><svg class="ix-card" viewBox="0 0 700 214" aria-hidden="true"></svg><p class="ix-t" aria-live="polite"></p></div>
     </div>
   </section>
 
-  <section id="transmission">
-    <div class="tx-bg" aria-hidden="true"></div>
-    <div class="tx">
-      <h2>Transmission</h2>
-      <form class="tele">
-        <div class="paper">
-          <p class="out" aria-hidden="true"></p>
-          <p class="sr">Outgoing message to anyone listening. The facility is online. Looking for collaborators, hard questions and interesting data.</p>
-          <label for="msg">Add your message</label>
-          <textarea id="msg" rows="3" maxlength="240" placeholder="Type here and watch the tape"></textarea>
-        </div>
-        <div class="tapebox"><canvas aria-hidden="true"></canvas></div>
-        <div class="keys"><button class="send" type="submit">Transmit</button><p class="note" role="status">Opens in your email app, addressed to hello@example.com</p></div>
-      </form>
-      <p class="links"><a href="{{blog}}">Read the lab notes</a><a href="mailto:hello@example.com">hello@example.com</a><a href="https://github.com/">GitHub</a><a href="https://www.linkedin.com/">LinkedIn</a></p>
-      <p class="credit">Photographs: NASA/JPL-Caltech (Goldstone antenna), NASA Glenn (analog computer, 1951).</p>
-    </div>
-  </section>
+{{transmitter}}
   </main>

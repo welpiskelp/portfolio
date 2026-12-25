@@ -1,7 +1,7 @@
 // Research interests, as an orrery
 import { gsap } from 'gsap';
 import { $, $$, reduced, clamp } from '../lib/dom.js';
-import { whileVisible } from './sections.js';
+import { whileVisible } from '../lib/scroll.js';
 import { INTERESTS as ORB } from '../data/interests.js';
 
 const osv = $('.orrery svg'), otx = $('.orr-t'), clock = $('.orrery input'), od = { t: 120, push: 0 };

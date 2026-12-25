@@ -1,11 +1,9 @@
-// The panel at the top, and helpers the instruments share
+// Helpers the instruments share
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { $, $$, reduced } from '../lib/dom.js';
+import { reduced } from './dom.js';
 
 gsap.registerPlugin(ScrollTrigger);
-
-export const tile = $$('.annun a[href^="#"]'), sec = tile.map(a => $(a.getAttribute('href')));
 
 /* Run once, when the unit comes into view */
 export const onEnter = (el, fn) => reduced ? fn() : ScrollTrigger.create({ trigger: el, start: 'top 72%', once: true, onEnter: fn });

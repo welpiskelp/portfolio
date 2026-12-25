@@ -1,2 +1,5 @@
 node_modules
 dist
+
+# Full-size originals. The site uses the copies in src/slides
+/images/

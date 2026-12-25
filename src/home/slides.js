@@ -1,7 +1,7 @@
 // Slide viewer
 import { gsap } from 'gsap';
 import { $, reduced } from '../lib/dom.js';
-import { onEnter, whileVisible } from './sections.js';
+import { onEnter, whileVisible } from '../lib/scroll.js';
 
 /* Every image in src/slides is a slide. Its file name is its title; a leading "01-" only sets the order. */
 const SLIDES = Object.entries(import.meta.glob('../slides/*.{jpg,jpeg,png,webp,avif,gif,svg,JPG,JPEG,PNG}', { query: '?url', import: 'default', eager: true })).sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true })).map(([p, url]) => ({ url, title: p.replace(/^.*\/(\d{1,2}-)?|\.\w+$/g, '') }));

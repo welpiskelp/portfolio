@@ -2,7 +2,7 @@
 import { gsap } from 'gsap';
 import { $, $$, reduced, clamp } from '../lib/dom.js';
 import { surface } from '../lib/surface.js';
-import { onEnter, whileVisible } from './sections.js';
+import { onEnter, whileVisible } from '../lib/scroll.js';
 import { PHASES as NOTES } from '../data/flight.js';
 import { entries } from 'virtual:content';
 

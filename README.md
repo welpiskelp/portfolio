@@ -41,9 +41,11 @@ If something is missing, the build stops and names the file. Alternative text ca
 
 ## Where everything else is
 
-- Home page text: `src/pages/home.html`. Each instrument has its own file in `src/home`.
+- Contact details: `content/site.json`. Leave out `github` or `linkedin` to remove that link.
+- Home page text: `src/pages/home.html`. Each instrument has its own file in `src/home`. Latest project and Latest blog are chosen by date.
+- Transmitter text, on Home and Reach Out: `src/pages/transmitter.html`.
 - Research interests and flight notes: `src/data`.
-- Slide viewer: drop images in `src/slides`. The file name is the title, so `rocket-2022.jpg` shows as "rocket-2022". Start names with `01-`, `02-` to set the order.
+- Slide viewer: drop images in `src/slides`, about 1400 pixels wide. Keep full-size originals in `images`, which Git ignores. The file name is the title, so `03-sonus-on-the-pad.jpg` shows as "sonus-on-the-pad". Start names with `01-`, `02-` to set the order.
 - Tool index: `content/tools.json` sorts the tools into drawers. The links to projects come from each `project.json`.
 - Flight recorder: the curve is simulated and scaled to `PEAK`, in `src/home/flight.js`.
 - Publishing system: `build`.

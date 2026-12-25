@@ -44,7 +44,7 @@ export function loadContent(root, { drafts = false } = {}) {
     if (!Array.isArray(meta.tools) || !meta.tools.length || !meta.tools.every(isText)) fail(file, '"tools" must list at least one tool');
     image(file, dir, meta.image, meta.imageAlt, 'image', 'imageAlt');
     if (meta.gallery !== undefined && !Array.isArray(meta.gallery)) { fail(file, '"gallery" must be a list'); meta.gallery = []; }
-    (meta.gallery ?? []).forEach((g, i) => image(file, dir, g?.src, g?.alt, `gallery[${i}].src`, `gallery[${i}].alt`));
+    (meta.gallery ?? []).forEach((g, i) => { image(file, dir, g?.src, g?.alt, `gallery[${i}].src`, `gallery[${i}].alt`); if (g?.placeholder !== undefined && typeof g.placeholder !== 'boolean') fail(file, `"gallery[${i}].placeholder" must be true or false, without quotation marks`); });
     if (meta.fact !== undefined && !(isText(meta.fact?.label) && isText(meta.fact?.text))) fail(file, '"fact" needs a "label" and a "text"');
     return [{ gallery: [], ...meta, slug, dir, file, page }];
   });

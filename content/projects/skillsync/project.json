@@ -12,7 +12,26 @@
   "builtWith": "Django, PostgreSQL",
   "image": "images/schematic.svg",
   "imageAlt": "Mentees matched to mentors, with the best match weighed on four criteria",
-  "gallery": [],
+  "gallery": [
+    {
+      "src": "images/placeholder-matches.svg",
+      "alt": "Placeholder sketch of a list of matches",
+      "caption": "A list of matches will go here.",
+      "placeholder": true
+    },
+    {
+      "src": "images/placeholder-explanation.svg",
+      "alt": "Placeholder sketch of a match explanation",
+      "caption": "The explanation of one match will go here.",
+      "placeholder": true
+    },
+    {
+      "src": "images/placeholder-profile.svg",
+      "alt": "Placeholder sketch of a mentor profile",
+      "caption": "A mentor profile will go here.",
+      "placeholder": true
+    }
+  ],
   "fact": {
     "label": "Method",
     "text": "Ranks each pair on skill similarity, complementary skills, experience fit and diversity of skills."

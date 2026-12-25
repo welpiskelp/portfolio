@@ -1,0 +1,9 @@
+.ss-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2.4rem;align-items:center}.ss-head .main-image svg{background:#f1e7ca}
+.desk-ss{background:var(--olive);margin:0 calc(clamp(1.2rem,4vw,3.4rem)*-1);padding:clamp(1.2rem,4vw,3.4rem);color:#15110c}.desk-ss .note{margin-top:1.6rem;border-color:#15110c}
+.ss-bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.6rem;margin-top:1.6rem}
+.ss-mix{background:#211b14;color:var(--cream);padding:1.3rem;display:grid;gap:1.1rem;align-content:start}.ss-who{display:flex;flex-wrap:wrap;gap:5px}
+.ss-faders label{display:block;margin-top:.5rem;font:500 .95rem/1.4 "Martian Mono Variable",monospace;font-stretch:80%}.ss-faders i{display:inline-block;width:.8em;height:.8em;margin-right:.6em;background:var(--k)}.ss-faders output{float:right}
+.ss-rank{list-style:none;display:grid;gap:9px}.ss-rank li{background:#eee3c3;color:var(--ink);padding:.8rem 1rem}.ss-rank li:first-child{outline:4px solid #8a3a10;outline-offset:-4px}
+.ss-rank b{display:flex;justify-content:space-between;font-size:1.2rem}.ss-bar{display:flex;height:20px;margin-top:.45rem;background:#cdbd90}.ss-bar i{background:var(--k);width:var(--w);transition:width .3s}
+.ss-why{margin-top:1rem;font-weight:700;min-height:3.2em}.ss-facts{display:grid;grid-template-columns:2fr 1fr;gap:2rem}
+@media (max-width:900px){.ss-head,.ss-bench,.ss-facts{grid-template-columns:minmax(0,1fr)}}

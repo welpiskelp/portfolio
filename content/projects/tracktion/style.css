@@ -1,0 +1,10 @@
+.p-tracktion{background:#1d2119;color:var(--cream);box-shadow:inset 0 0 0 10px #55583f,0 14px 34px rgba(25,20,12,.4)}
+.p-tracktion h1{color:var(--ph)}.tk-panel{background:#0f120c;border:3px solid #74765a;padding:clamp(1rem,2.6vw,2rem)}
+.tk-line svg{display:block;width:100%;height:auto}.tk-line text{font:500 17px "Martian Mono Variable",monospace;font-stretch:80%;fill:var(--cream)}
+.tk-desk{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:1.2rem 2.4rem;align-items:end;margin:1.2rem 0 1.6rem}.tk-desk h3{margin-bottom:.6rem}.tk-desk [role=group]{display:flex;flex-wrap:wrap;gap:5px}
+.p-tracktion .tk-say{font-weight:700;color:var(--ph);min-height:3.1em;align-self:center}
+.tk-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));gap:2.4rem}.tk-cols>*{min-width:0}.tk-cols .main-image{margin-top:1.2rem;background:#e8dcb9}
+.tk-scroll{overflow-x:auto;margin-top:1rem}.tk-scroll table{border-collapse:collapse;width:100%;font-size:1rem}.tk-scroll th,.tk-scroll td{border:1px solid #74765a;padding:.34rem .6rem;text-align:left;white-space:nowrap}.tk-scroll td{text-align:right}
+.tk-scroll tr.on{background:#e4d8b6;color:#1a1511}.tk-scroll tr.on .best{background:var(--or);font-weight:700}
+.p-tracktion .tools li{color:var(--ink)}.p-tracktion .gallery img{border-color:#74765a}.tk-facts{display:grid;grid-template-columns:2fr 1fr;gap:2rem}
+@media (max-width:900px){.tk-desk,.tk-facts{grid-template-columns:minmax(0,1fr)}.tk-line text{font-size:26px}.tk-scroll table{font-size:.94rem}.tk-scroll th,.tk-scroll td{padding:.34rem .4rem}.tk-scroll th{white-space:normal}}

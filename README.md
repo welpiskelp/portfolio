@@ -34,8 +34,8 @@ The entry starts here.
 
 Make a folder in `content/projects` with these files:
 
-- **`project.json`** needs `title`, `description`, `date` (like `2026-01-31`), `tools`, `image` and `imageAlt`. It can also have `gallery` (a list of `src`, `alt` and `caption`), `builtWith`, `fact` (`label` and `text`), `stamp` and `draft`. `datePlaceholder: true` shows the date as "To be confirmed".
-- **`index.html`** is the project's own page, without the `<html>`, `<head>` or navigation, which are added for you. It can have its own styles and scripts. `{{title}}`, `{{description}}`, `{{date}}`, `{{tools}}`, `{{image}}` and `{{gallery}}` are filled in from `project.json`.
+- **`project.json`** needs `title`, `description`, `date` (like `2026-01-31`), `tools`, `image` and `imageAlt`. It can also have `gallery` (a list of `src`, `alt` and `caption`, with `"placeholder": true` until you have the real picture), `builtWith`, `fact` (`label` and `text`), `stamp` and `draft`. `datePlaceholder: true` shows the date as "To be confirmed".
+- **`index.html`** is the project's own page, without the `<html>`, `<head>` or navigation, which are added for you. It can have its own `style.css` and `page.js` beside it, as the current projects do. `{{title}}`, `{{description}}`, `{{date}}`, `{{tools}}`, `{{image}}` and `{{gallery}}` are filled in from `project.json`.
 
 If something is missing, the build stops and names the file. Alternative text can be `""` for a purely decorative image in `project.json` or a thumbnail.
 

@@ -1,0 +1,9 @@
+.p-rop-detection{background:#17110b;color:#ead9ae}.rp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3.4rem);align-items:center}
+.rp-lamp{background:radial-gradient(circle,#fdf0c8,#e2b56a 78%);border:14px solid #3a2d1d;border-radius:18px;box-shadow:0 0 70px rgba(226,160,80,.28);padding:1rem}.rp-lamp .main-image svg{border:0}
+.rp-num{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#6d5c40;border:2px solid #6d5c40;margin:1.6rem 0 .8rem}.rp-num div{background:#241b11;padding:.8rem 1rem}.rp-num dd{font:700 clamp(1.7rem,3.4vw,2.7rem)/1.1 "Courier Prime",monospace;color:#f0b377}
+.rp-roc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3.4rem);align-items:center;background:#e8dcb9;color:var(--ink);margin:0 calc(clamp(1.2rem,4vw,3.4rem)*-1);padding:clamp(1.2rem,4vw,3.4rem)}
+.rp-roc label{display:block;margin-top:1.2rem;font-weight:700}.rp-roc input[type=range]{background:repeating-linear-gradient(90deg,#8a7654 0 1px,transparent 0 5%) 0 100%/100% 9px no-repeat,linear-gradient(#2b2219 0 0) 50%/100% 4px no-repeat}
+.rp-say{min-height:5em;margin-top:.6rem}.rp-roc button{border:0;background:#211b14;color:var(--cream);padding:.7rem 1rem;font:600 .95rem "Martian Mono Variable",monospace;font-stretch:80%;cursor:pointer}.rp-roc button:hover{background:#40352a}.rp-roc .note{margin-top:1.4rem}.rp-roc .rp-not{margin-top:.9rem}
+.rp-roc svg{width:100%;height:auto}.rp-roc svg text{font:400 15px "Courier Prime",monospace;fill:var(--ink)}
+.p-rop-detection .tools li{color:var(--ink)}.rp-facts{display:grid;grid-template-columns:2fr 1fr;gap:2rem}.rp-facts .tools+p{margin-top:.8rem}.p-rop-detection .gallery img{border-color:#6d5c40}
+@media (max-width:900px){.rp-top,.rp-roc,.rp-facts{grid-template-columns:minmax(0,1fr)}}

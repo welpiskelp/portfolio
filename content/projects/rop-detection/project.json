@@ -10,7 +10,26 @@
   "builtWith": "ResNet-18, transfer learning",
   "image": "images/schematic.svg",
   "imageAlt": "Retinal image with vessels spreading from the optic disc and a ridge at their edge",
-  "gallery": [],
+  "gallery": [
+    {
+      "src": "images/placeholder-roc.svg",
+      "alt": "Placeholder sketch of the ROC curve",
+      "caption": "The measured ROC curve will go here.",
+      "placeholder": true
+    },
+    {
+      "src": "images/placeholder-confusion.svg",
+      "alt": "Placeholder sketch of the confusion matrix",
+      "caption": "The confusion matrix will go here.",
+      "placeholder": true
+    },
+    {
+      "src": "images/placeholder-pipeline.svg",
+      "alt": "Placeholder sketch of the image pipeline",
+      "caption": "The steps from scan to model input will go here.",
+      "placeholder": true
+    }
+  ],
   "fact": {
     "label": "Result",
     "text": "86.9% accuracy, 77.2% sensitivity and 87.5% specificity on the test set."

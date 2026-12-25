@@ -9,7 +9,26 @@
   "builtWith": "Python, discrete-event simulation",
   "image": "images/schematic.svg",
   "imageAlt": "Three railway tracks joined by crossovers, above a grid of learned values",
-  "gallery": [],
+  "gallery": [
+    {
+      "src": "images/placeholder-network.svg",
+      "alt": "Placeholder sketch of the railway network",
+      "caption": "A map of the simulated network will go here.",
+      "placeholder": true
+    },
+    {
+      "src": "images/placeholder-delay.svg",
+      "alt": "Placeholder sketch of a delay chart",
+      "caption": "A chart of delay during training will go here.",
+      "placeholder": true
+    },
+    {
+      "src": "images/placeholder-timetable.svg",
+      "alt": "Placeholder sketch of a train graph",
+      "caption": "A graph of train movements will go here.",
+      "placeholder": true
+    }
+  ],
   "fact": {
     "label": "Method",
     "text": "Learns from local congestion and train priority, so the same policy can be reused on other networks."

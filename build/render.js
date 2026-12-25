@@ -99,9 +99,11 @@ ${main}
       date: p.datePlaceholder ? 'To be confirmed' : `<time datetime="${p.date}">${day(p.date)}</time>`,
       tools: `<ul class="tools">${p.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`,
       image: `<div class="main-image">${picture(p, p.image, p.imageAlt)}</div>`,
-      gallery: p.gallery.length ? `<div class="gallery">${p.gallery.map(g => `<figure><img src="${esc(asset(p, g.src))}" alt="${esc(g.alt)}" loading="lazy">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : '',
+      gallery: p.gallery.length ? `<div class="gallery">${p.gallery.map(g => `<figure><img src="${esc(asset(p, g.src))}" alt="${esc(g.alt)}" loading="lazy">${g.caption || g.placeholder ? `<figcaption>${g.placeholder ? '<b>Placeholder.</b> ' : ''}${esc(g.caption ?? '')}</figcaption>` : ''}</figure>`).join('')}</div>` : '',
     });
-    return shell({ title: `${p.title}. Research Facility 001`, description: p.description, script: 'projects', body: 'archive-room', here: 'projects', skip: ['project', 'Skip to the project'], main: `  <main class="project" id="project">\n${body.trim()}\n  </main>` });
+    const next = projects[(projects.indexOf(p) + 1) % projects.length];
+    const more = `<nav class="more" aria-label="More projects"><a href="${url('projects/')}">All projects</a>${next !== p ? `<a href="${url(`projects/${next.slug}/`)}">Next: ${esc(next.title)}</a>` : ''}</nav>`;
+    return shell({ title: `${p.title}. Research Facility 001`, description: p.description, script: 'projects', body: 'archive-room', here: 'projects', skip: ['project', 'Skip to the project'], main: `  <main class="project p-${p.slug}" id="project">\n${body.trim()}\n${more}\n  </main>` });
   }
 
   /* ---------- Blog ---------- */

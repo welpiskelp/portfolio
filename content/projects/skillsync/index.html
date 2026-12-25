@@ -1,18 +1,20 @@
-<header>
-  <h1>{{title}}</h1>
-  <p class="lead">{{description}}</p>
+<link rel="stylesheet" href="style.css">
+<header class="ss-head">
+  <div><h1>{{title}}</h1><p class="lead">{{description}}</p></div>
+  {{image}}
 </header>
-{{image}}
-<section>
-  <h2>Method</h2>
-  <p>Ranks each pair on skill similarity, complementary skills, experience fit and diversity of skills.</p>
+<section class="desk-ss">
+  <h2>Try the matching desk</h2>
+  <p>SkillSync ranks each pair on four things: skill similarity, complementary skills, experience fit and diversity of skills.<span class="js-only"> Decide how much each one counts and watch the order change.</span></p>
+  <div class="ss-bench js-only">
+    <div class="ss-mix p-ctl"><div class="ss-who" role="group" aria-label="Mentee"></div><div class="ss-faders"></div></div>
+    <div class="ss-out"><ol class="ss-rank"></ol><p class="ss-why" aria-live="polite"></p></div>
+  </div>
+  <p class="note js-only">These people and scores are made up, to show the idea. This isn’t the real model or real user data.</p>
 </section>
-<section>
-  <h2>Built with</h2>
-  {{tools}}
+<section class="ss-facts">
+  <div><h2>Built with</h2>{{tools}}</div>
+  <div><h2>Date</h2><p>{{date}}</p></div>
 </section>
-<section>
-  <h2>Date</h2>
-  <p>{{date}}</p>
-</section>
-{{gallery}}
+<section><h2>Gallery</h2>{{gallery}}</section>
+<script type="module" src="page.js"></script>

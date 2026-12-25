@@ -94,3 +94,8 @@ test('the contact address comes from site.json, and a bad one stops the build', 
   const p = pages(site(t)); for (const f of ['index.html', 'reach-out/index.html']) { assert.match(p.get(f)(), /data-to="me@example\.org"/); assert.match(p.get(f)(), /href="mailto:me@example\.org"/); assert.doesNotMatch(p.get(f)(), /LinkedIn/); }
   stops(t, { 'content/site.json': '{}' }, /content\/site\.json: "email"/);
 });
+
+test('placeholder pictures are labelled, and projects link to each other', t => {
+  const root = site(t, { ...project({ gallery: [{ src: 'images/main.png', alt: 'A sketch', caption: 'Soon.', placeholder: true }] }), 'content/projects/test-rig/index.html': '{{gallery}}', 'content/projects/other/project.json': JSON.stringify({ ...PROJECT, title: 'Other', date: '2026-01-01' }), 'content/projects/other/index.html': 'x', 'content/projects/other/images/main.png': 'x' });
+  const html = pages(root).get('projects/test-rig/index.html')(); assert.match(html, /<b>Placeholder\.<\/b> Soon\./); assert.match(html, /href="\/portfolio\/projects\/other\/">Next: Other/);
+});

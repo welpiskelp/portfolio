@@ -1,18 +1,18 @@
-<header>
-  <h1>{{title}}</h1>
-  <p class="lead">{{description}}</p>
-</header>
-{{image}}
-<section>
-  <h2>Result</h2>
-  <p>86.9% accuracy, 77.2% sensitivity and 87.5% specificity on the test set.</p>
+<link rel="stylesheet" href="style.css">
+<div class="rp-top">
+  <div class="rp-lamp">{{image}}</div>
+  <header><h1>{{title}}</h1><p class="lead">{{description}}</p>
+    <dl class="rp-num"><div><dt>Accuracy</dt><dd>86.9%</dd></div><div><dt>Sensitivity</dt><dd>77.2%</dd></div><div><dt>Specificity</dt><dd>87.5%</dd></div><div><dt>AUC</dt><dd>0.874</dd></div></dl>
+    <p>Results on the test set.</p></header>
+</div>
+<section class="rp-roc">
+  <div><h2>Where to draw the line</h2><p>The model gives each image a score. Lower the bar and it catches more affected babies, but sends more healthy ones to a specialist.</p>
+    <label class="js-only">Healthy babies left alone: <output></output><input type="range" min="40" max="99" step="0.5" value="87.5"></label>
+    <p class="rp-say js-only" aria-live="polite"></p><button type="button" class="js-only">Back to the tested setting</button>
+    <p class="note js-only">Only the ringed point is measured. The curve is an estimate, drawn through that point to match the reported AUC.</p>
+    <p class="rp-not"><b>This is not a medical tool.</b></p></div>
+  <svg class="js-only" viewBox="0 0 420 400" role="img" aria-label="Estimated trade-off between babies caught and healthy babies flagged"></svg>
 </section>
-<section>
-  <h2>Built with</h2>
-  {{tools}}
-</section>
-<section>
-  <h2>Date</h2>
-  <p>{{date}}</p>
-</section>
-{{gallery}}
+<section class="rp-facts"><div><h2>Built with</h2>{{tools}}<p>ResNet-18, transfer learning</p></div><div><h2>Date</h2><p>{{date}}</p></div></section>
+<section><h2>Gallery</h2>{{gallery}}</section>
+<script type="module" src="page.js"></script>

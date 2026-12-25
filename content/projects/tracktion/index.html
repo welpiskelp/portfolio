@@ -1,18 +1,18 @@
-<header>
-  <h1>{{title}}</h1>
-  <p class="lead">{{description}}</p>
-</header>
-{{image}}
-<section>
-  <h2>Method</h2>
-  <p>Learns from local congestion and train priority, so the same policy can be reused on other networks.</p>
+<link rel="stylesheet" href="style.css">
+<header class="tk-head"><h1>{{title}}</h1><p class="lead">{{description}}</p></header>
+<section class="tk-panel js-only">
+  <div class="tk-line js-only"><svg viewBox="0 0 900 250" role="img" aria-label="Two parallel tracks with a crossover. The train acts on what it sees nearby."></svg></div>
+  <div class="tk-desk p-ctl js-only">
+    <div><h3 id="tk-c">Traffic nearby</h3><div role="group" aria-labelledby="tk-c" class="tk-cong"></div></div>
+    <div><h3 id="tk-p">Train priority</h3><div role="group" aria-labelledby="tk-p" class="tk-prio"></div></div>
+    <p class="tk-say" aria-live="polite"></p>
+  </div>
+  <p class="note">The actions and numbers in this demo are made up, to show how a table like this is used. They are not the trained policy.</p>
 </section>
-<section>
-  <h2>Built with</h2>
-  {{tools}}
-</section>
-<section>
-  <h2>Date</h2>
-  <p>{{date}}</p>
-</section>
-{{gallery}}
+<div class="tk-cols">
+  <section class="js-only"><h2>The whole table</h2><p>A train looks up its row and takes the action with the highest number.</p><div class="tk-scroll" tabindex="0" role="region" aria-label="Example table of values"><table></table></div></section>
+  <section><h2>Method</h2><p>Learns from local congestion and train priority, so the same policy can be reused on other networks.</p>{{image}}</section>
+</div>
+<section class="tk-facts"><div><h2>Built with</h2>{{tools}}</div><div><h2>Date</h2><p>{{date}}</p></div></section>
+<section><h2>Gallery</h2>{{gallery}}</section>
+<script type="module" src="page.js"></script>

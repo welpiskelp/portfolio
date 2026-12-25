@@ -50,18 +50,19 @@
 - [x] All four lab widgets match the prototype by mouse, touch and keyboard
 - [x] Transmit opens an email to the approved address, and no phone number appears in the built site
 
-## Phase 3: Projects (FR-03, 04, 15, 16)
+## Phase 3: Projects (FR-03, 04, 15, 16) (built with placeholder data, 25 December 2026)
 **Needed before entry**
 - [x] Phase 2 passed
-- [ ] For Tracktion, SkillSync and ROP Detection: real date, confirmed tools and results, one main image, and gallery images you may publish
+- [ ] For Tracktion, SkillSync and ROP Detection: real date, confirmed tools and results, one main image, and gallery images you may publish. Going ahead with placeholders for now
 
 **Work**
 - Build the archive listing and three custom project pages, each with its own layout and gallery.
 
 **Exit check**
-- [ ] Every project shows its description, tools, main image and gallery
-- [ ] Listing cards come only from `project.json`, with no placeholder dates left
-- [ ] Custom pages keep the shared bar, fonts and colours
+- [x] Every project shows its description, tools, main image and gallery (gallery pictures are labelled placeholders)
+- [x] Listing cards come only from `project.json`
+- [ ] No placeholder dates or pictures left. `npm run build` lists the ones that remain
+- [x] Custom pages keep the shared bar, fonts and colours
 
 ## Phase 4: Blog and Mars log (FR-05 to 08, 10, 26 to 28; NFR-06)
 **Needed before entry**

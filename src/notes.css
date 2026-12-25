@@ -4,11 +4,11 @@
 .holder-t a{text-decoration:none}.holder-t{font:700 clamp(2.4rem,4vw,3.6rem)/1 "Martian Mono Variable",monospace;font-stretch:75%;letter-spacing:-.05em}
 
 /* The sheet of film: each post is a negative, lit from behind when it's in the reader */
-.fiche{background:#0d0a07;padding:22px 10px;display:grid;gap:8px;position:relative}
-.fiche::before,.fiche::after{content:"";position:absolute;left:10px;right:10px;height:8px;background:repeating-linear-gradient(90deg,#6d5c40 0 11px,transparent 0 22px)}
-.fiche::before{top:7px}.fiche::after{bottom:7px}
+/* A long log scrolls inside the sheet, so the lens and lamp stay in reach */
+.holder{max-height:calc(100vh - var(--nav) - 3rem)}.holder>*{flex:none}.holder .fiche{flex:0 1 auto;min-height:8rem;overflow-y:auto;grid-auto-rows:max-content;scrollbar-color:#6d5c40 #0d0a07}
+.fiche{--holes:repeating-linear-gradient(90deg,#6d5c40 0 11px,transparent 0 22px);background:var(--holes) 10px 7px/calc(100% - 20px) 8px no-repeat,var(--holes) 10px calc(100% - 7px)/calc(100% - 20px) 8px no-repeat,#0d0a07;padding:22px 10px;display:grid;gap:8px;position:relative}
 .fiche a{position:relative;display:block;text-decoration:none;padding:.9rem 1rem 1.05rem;background:#3a2d1d;color:#d9c79c;font:400 1rem/1.35 "Courier Prime",monospace;overflow:hidden;transition:background .35s,color .35s,box-shadow .35s}
-.fiche a b{display:block;font-size:1.16rem;line-height:1.15;margin-bottom:.35em}
+.fiche a b{display:block;font-size:1.16rem;line-height:1.15;margin:.2em 0 .35em}
 .fiche a:hover{background:#574227;color:#f3e4bb}
 .fiche a[aria-current]{background:#e2b56a;color:var(--ink);box-shadow:inset 0 0 26px #f8e2af,0 0 26px rgba(226,160,80,.28)}
 .fiche a::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:#a34a19;transform:scaleX(var(--read,0));transform-origin:0 0}
@@ -23,11 +23,13 @@
 .screen{--pg:#eee3c3;--tx:#2b2219;--ln:#8a7654;--hot:#a34a19;--fill:#dccb9f;position:relative;min-height:calc(100vh - 10rem);overflow:hidden;color:var(--tx);background:radial-gradient(90% 70% at 50% 24%,rgba(255,250,226,.75),transparent),var(--pg);border:10px solid #211b14;border-radius:10px;box-shadow:inset 0 0 70px rgba(80,50,15,.32);transition:background-color .3s,color .3s}
 .neg .screen{--pg:#17110b;--tx:#ead9ae;--ln:#8d7a55;--hot:#eb9a62;--fill:#46351f;background:radial-gradient(90% 70% at 50% 24%,rgba(226,170,90,.13),transparent),var(--pg)}
 #page{max-width:39em;margin:0 auto;padding:clamp(1.6rem,5vw,4.4rem) clamp(1.1rem,4vw,3rem) 4rem;font:400 calc(1.16rem*var(--zoom,1))/1.62 "Courier Prime",monospace;outline:0}
-#page h1,.log h2{font:700 clamp(2rem,1.2rem + 2.9vw,3.7rem)/1.02 "Courier Prime",monospace;letter-spacing:-.045em;text-wrap:balance;margin-bottom:.45em}
+#page h1{font:700 clamp(2rem,1.2rem + 2.9vw,3.7rem)/1.02 "Courier Prime",monospace;letter-spacing:-.045em;text-wrap:balance;margin-bottom:.45em}
 #page h2,#page h3{font:700 1.42em/1.2 "Courier Prime",monospace;letter-spacing:-.02em;margin:1.9em 0 .55em}
 #page p+p{margin-top:1.05em}#page a{text-decoration-color:var(--hot)}#page strong{color:var(--hot)}
 #page pre{overflow-x:auto;border:2px solid var(--ln);padding:1em;margin:1.4em 0}#page ul,#page ol{padding-left:1.6em;margin:1em 0}#page img{max-width:100%}
 .by{color:var(--hot);margin-bottom:2.2em}
+#page h1 .sol{display:block;font-size:.42em;line-height:1.3;letter-spacing:-.01em;color:var(--hot);margin-bottom:.35em}
+.dates{border-top:2px solid var(--tx);margin-bottom:.8em}.dates div{display:grid;grid-template-columns:4.4em 1fr;border-bottom:1px solid var(--ln);padding:.3em 0}.dates dt{font-weight:700}.dates abbr{text-decoration:none}
 .fig{margin:2em 0;border:2px solid var(--tx);padding:1.1rem 1.2rem}
 .fig svg{display:block;width:100%;height:auto;overflow:visible}.fig svg text{font:400 13px "Courier Prime",monospace;fill:var(--tx)}
 .fig label{display:block;margin-top:.8rem}.fig output{font-weight:700}.fig figcaption{margin-top:.9rem;font-size:.92em}
@@ -36,10 +38,9 @@
 .photo.right{float:right;width:42%;margin:.3em 0 1em 1.6em}.photo.left{float:left;width:42%;margin:.3em 1.6em 1em 0}#page h2,.fig,.next{clear:both}
 .missing{border:2px dashed var(--hot);padding:.8em 1em}
 .next{margin-top:3.4em;border-top:2px solid var(--tx);padding-top:1.1em}
-.log{list-style:none;padding:0!important;display:grid;gap:2.6em}.log li+li{border-top:2px solid var(--tx);padding-top:2.2em}#page .log h2{font-size:clamp(1.6rem,1.1rem + 1.8vw,2.6rem);line-height:1.05;margin:0 0 .4em}.log .by{margin:.6em 0 0}.log img{display:block;width:100%;margin-bottom:1em}
 
 @media (max-width:900px){
-  .desk{grid-template-columns:minmax(0,1fr);padding:calc(var(--nav) + 1.2rem) .7rem 2rem}.holder{position:static}
-  .fiche{grid-auto-flow:column;grid-auto-columns:min(15.5rem,72vw);overflow-x:auto;padding:12px 10px}.fiche::before,.fiche::after{display:none}
+  .desk{grid-template-columns:minmax(0,1fr);padding:calc(var(--nav) + 1.2rem) .7rem 2rem}.holder{position:static;max-height:none}
+  .fiche{grid-auto-flow:column;grid-auto-columns:min(15.5rem,72vw);overflow-x:auto;padding:12px 10px}
   .reader{border-radius:14px 14px 4px 4px;padding:.5rem}.screen{border-width:6px}.fig{padding:.8rem}.fig svg text{font-size:17px}
 }

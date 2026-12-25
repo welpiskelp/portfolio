@@ -1,4 +1,4 @@
-// The blog listing and the microfilm reader. The text is already in the page; this adds the instruments.
+// The microfilm reader, for one log entry. The text is already in the page; this adds the instruments.
 import './shared.js';
 import './notes.css';
 import { gsap } from 'gsap';
@@ -7,6 +7,9 @@ import { $, reduced } from './lib/dom.js';
 
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const page = $('#page'), here = $('.fiche [aria-current]');
+
+/* Bring this entry's frame into view inside the sheet, without moving the page */
+if (here) { const f = here.parentElement; f.scrollTop = here.offsetTop - f.clientHeight / 2 + here.offsetHeight / 2; f.scrollLeft = here.offsetLeft - f.clientWidth / 2 + here.offsetWidth / 2; }
 
 page.querySelectorAll('[data-fig]').forEach(f => figures[f.dataset.fig](f));
 

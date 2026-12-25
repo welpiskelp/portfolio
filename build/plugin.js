@@ -19,6 +19,7 @@ export function publishing() {
       load();
       content.projects.filter(p => p.datePlaceholder).forEach(p => console.warn(`Note: ${normalizePath(path.relative(root, p.file))} still has a placeholder date.`));
       content.projects.forEach(p => { const n = p.gallery.filter(g => g.placeholder).length; if (n) console.warn(`Note: ${normalizePath(path.relative(root, p.file))} still has ${n} placeholder picture${n === 1 ? '' : 's'}.`); });
+      content.entries.filter(e => e.placeholder).forEach(e => console.warn(`Note: ${normalizePath(path.relative(root, e.file))} is a placeholder entry.`));
       const input = Object.fromEntries([...pages.keys()].map(f => [f === 'index.html' ? 'home' : f.replace(/\/index\.html$/, '').replaceAll('/', '-'), normalizePath(path.join(root, f))]));
       return { appType: 'mpa', build: { rolldownOptions: { input } } };
     },

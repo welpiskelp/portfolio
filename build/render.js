@@ -107,13 +107,16 @@ ${main}
   }
 
   /* ---------- Blog ---------- */
-  const info = e => [e.draft ? 'Draft' : '', e.date ? moment(e.date) : '', `${e.mins} min read`].filter(Boolean).join(', ');
+  const info = e => [e.topic, e.draft ? 'Draft' : '', e.placeholder && e.topic !== 'Placeholder' ? 'Placeholder' : '', `${e.mins} min read`].filter(Boolean).join(', ');
+  const logLine = e => `Log entry: ${e.mars?.sol ? `Sol ${e.mars.sol.toLocaleString('en-GB')}` : 'no sol yet'}`;
+  /* Earth and Mars, side by side */
+  const dates = e => e.date ? `<dl class="dates"><div><dt>Earth</dt><dd><time datetime="${e.date}">${moment(e.date)}</time></dd></div><div><dt>Mars</dt><dd>${e.mars.sol ? `Sol ${e.mars.sol.toLocaleString('en-GB')}, ` : ''}<abbr title="Martian year">MY</abbr> ${e.mars.my}, <abbr title="Solar longitude">Ls</abbr> ${e.mars.ls}°</dd></div></dl>` : '';
   const link = e => url(`blog/${e.slug}/`);
   const desk = (current, article) => `  <main class="desk">
     <aside class="holder">
-      ${current ? `<p class="holder-t"><a href="${url('blog/')}">Lab notes</a></p>` : '<h1 class="holder-t">Lab notes</h1>'}
-      <p>${entries.length ? 'Kept on film. Pick a frame to put it under the lamp.' : 'Kept on film. The first frame is still being developed.'}</p>
-      ${entries.length ? `<nav class="fiche" aria-label="Notes">${entries.map(e => `<a href="${link(e)}"${e === current ? ' aria-current="page"' : ''}><b>${esc(e.title)}</b>${e.topic ? `${esc(e.topic)}<br>` : ''}${esc(info(e))}</a>`).join('')}</nav>` : ''}
+      <p class="holder-t"><a href="${url('blog/')}">Lab log</a></p>
+      <p>Kept on film. Pick a frame to put it under the lamp.</p>
+      <nav class="fiche" aria-label="Log entries">${entries.map(e => `<a href="${link(e)}"${e === current ? ' aria-current="page"' : ''}>${logLine(e)}<b>${esc(e.title)}</b>${esc(info(e))}</a>`).join('')}</nav>
       <div class="knobs js-only">
         <button type="button" id="lens"><i class="lens-d" aria-hidden="true"></i><span>Lens<small></small></span></button>
         <button type="button" id="lamp" aria-pressed="false"><i class="lamp-d" aria-hidden="true"></i><span>Negative<small></small></span></button>
@@ -122,9 +125,18 @@ ${main}
     <div class="reader"><div class="screen"><article id="page" tabindex="-1">${article}</article></div></div>
   </main>`;
 
+  /* The listing, with a rocket in its own column. Without scripts, or with reduced motion, it has already landed. */
+  const ROCKET = `<svg class="rocket" viewBox="0 0 120 300"><g class="flame"><path d="M44 236Q38 268 60 298Q82 268 76 236Z" fill="#c8703a"/><path d="M52 236Q49 256 60 276Q71 256 68 236Z" fill="#f6dba2"/></g><g stroke="#1a1511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="leg l"><path d="M42 206L12 262M42 226L16 254M4 263H22" fill="none" stroke="#a99b76" stroke-width="6"/></g><g class="leg r"><path d="M78 206L108 262M78 226L104 254M98 263H116" fill="none" stroke="#a99b76" stroke-width="6"/></g><path d="M40 160L22 214L40 204ZM80 160L98 214L80 204Z" fill="#74765a"/><path d="M40 78Q42 28 60 6Q78 28 80 78Z" fill="#c8703a"/><path d="M40 78H80V222H40Z" fill="#e4d8b6"/><path d="M40 138H80V152H40Z" fill="#c8703a"/><circle cx="60" cy="108" r="11" fill="#1d2116"/><path d="M46 222H74L79 238H41Z" fill="#55583f"/></g></svg>`;
   function blogList() {
-    const list = entries.map(e => `<li>${e.thumbnail ? `<img src="${esc(asset(e, e.thumbnail))}" alt="${esc(e.thumbnailAlt)}" loading="lazy">` : ''}<h2><a href="${link(e)}">${esc(e.title)}</a></h2><p>${esc(e.description)}</p><p class="by">${e.topic ? `${esc(e.topic)}. ` : ''}${esc(info(e))}</p></li>`).join('\n');
-    return shell({ title: 'Lab notes. Research Facility 001', description: 'Notes by Aarush on models, trains, rockets and what went wrong along the way.', script: 'blog', body: 'room', here: 'blog', skip: ['page', 'Skip to the notes'], main: desk(null, entries.length ? `<ol class="log">${list}</ol>` : '<p>Nothing published yet. The first entry is on its way.</p>') });
+    const list = entries.map(e => `<li>${e.thumbnail ? `<img src="${esc(asset(e, e.thumbnail))}" alt="${esc(e.thumbnailAlt)}" loading="lazy">` : ''}<div><p class="sol">${logLine(e)}</p><h2><a href="${link(e)}">${esc(e.title)}</a></h2><p>${esc(e.description)}</p>${dates(e)}<p class="by">${esc(info(e))}</p></div></li>`).join('\n');
+    return shell({ title: 'Blog. Research Facility 001', description: 'Aarush’s lab log: models, trains, rockets and what went wrong along the way.', script: 'log', body: 'room', here: 'blog', skip: ['log', 'Skip to the log'], main: `  <main class="logbook">
+    <div class="log-main">
+      <header><h1>Lab log</h1><p>What I tried and what went wrong, newest first. Each entry has two dates: one for Earth and one for Mars.</p></header>
+      ${entries.length ? `<ol class="log" id="log">${list}</ol>` : '<p class="log-none" id="log">Nothing published yet. The first entry is on its way.</p>'}
+      <p class="log-end">End of the log</p>
+    </div>
+    <div class="descent" aria-hidden="true"><div class="shaft">${ROCKET}<div class="dust"></div><div class="pad"></div></div></div>
+  </main>` });
   }
 
   /* Images: ![description](images/file.jpg "Caption") on its own line. Add #right or #left after the file name to wrap text around it. */
@@ -148,8 +160,8 @@ ${main}
   }
   function entry(e) {
     const next = entries[(entries.indexOf(e) + 1) % entries.length];
-    return shell({ title: `${e.title}. Lab notes`, description: e.description, script: 'blog', body: 'room', here: 'blog', skip: ['page', 'Skip to the note'],
-      main: desk(e, `<h1>${esc(e.title)}</h1><p class="by">${e.topic ? `${esc(e.topic)}. ` : ''}${esc(info(e))}</p>\n${markdown(e)}${next !== e ? `<p class="next">Next frame: <a href="${link(next)}">${esc(next.title)}</a></p>` : ''}`) });
+    return shell({ title: `${e.title}. ${logLine(e)}`, description: e.description, script: 'blog', body: 'room', here: 'blog', skip: ['page', 'Skip to the note'],
+      main: desk(e, `<h1><span class="sol">${logLine(e)}</span> ${esc(e.title)}</h1>${dates(e)}<p class="by">${esc(info(e))}</p>\n${markdown(e)}${next !== e ? `<p class="next">Next frame: <a href="${link(next)}">${esc(next.title)}</a></p>` : ''}`) });
   }
 
   /* ---------- Home ---------- */
@@ -162,7 +174,7 @@ ${main}
   </section>` : '';
   function latestBlog() {
     const e = entries[0];
-    const frame = e ? `${e.thumbnail ? `<img src="${esc(asset(e, e.thumbnail))}" alt="${esc(e.thumbnailAlt)}">` : ''}<div><h3><a href="${link(e)}">${esc(e.title)}</a></h3><p>${esc(e.description)}</p><p class="film-by">${e.topic ? `${esc(e.topic)}. ` : ''}${esc(info(e))}</p></div>` : '<div><h3>Still developing</h3><p>The first entry isn’t published yet.</p></div>';
+    const frame = e ? `${e.thumbnail ? `<img src="${esc(asset(e, e.thumbnail))}" alt="${esc(e.thumbnailAlt)}">` : ''}<div><p class="film-by">${logLine(e)}</p><h3><a href="${link(e)}">${esc(e.title)}</a></h3><p>${esc(e.description)}</p><p>${esc(info(e))}</p></div>` : '<div><h3>Still developing</h3><p>The first entry isn’t published yet.</p></div>';
     return `  <section id="latest-blog">
     <header class="lab-head"><h2>Latest blog</h2><p>The newest frame on the roll. <a href="${url('blog/')}">${e ? 'See all entries' : 'Go to the blog'}</a></p></header>
     <div class="film"><i aria-hidden="true"></i><article class="frame${e ? '' : ' blank'}">${frame}</article><i aria-hidden="true"></i></div>

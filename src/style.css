@@ -74,7 +74,7 @@ a{color:inherit;text-underline-offset:.3em}button,input,textarea{font:inherit;co
 .film>i{background:#2b2116}
 .frame{background:#e2b56a;color:var(--ink);box-shadow:inset 0 0 60px #f8e2af,0 0 60px rgba(226,160,80,.3);padding:clamp(1.3rem,3.4vw,3rem);min-height:19rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:clamp(1.2rem,3vw,2.4rem);align-items:center;font:400 1.2rem/1.5 "Courier Prime",monospace}
 .frame img{display:block;width:100%;border:3px solid var(--ink)}.frame h3{font:700 clamp(1.8rem,3.6vw,3.2rem)/1.05 "Courier Prime",monospace;letter-spacing:-.04em;margin-bottom:.45em;text-wrap:balance}.frame h3 a{text-decoration-thickness:2px;text-decoration-color:#8a3a10}
-.film-by{margin-top:1.1em;font-weight:700}.frame.blank{background:#8a6a3a;box-shadow:inset 0 0 60px #a9854d;color:#140d06}
+.film-by{margin-bottom:.4em;font-weight:700}.frame div>p:last-child:not(:first-child){margin-top:.8em}.frame.blank{background:#8a6a3a;box-shadow:inset 0 0 60px #a9854d;color:#140d06}
 
 /* ---- Laboratory ---- */
 #lab{background:var(--cream2);color:var(--ink);padding:calc(var(--nav) + 4.5rem) clamp(1rem,3vw,3rem) 5rem}

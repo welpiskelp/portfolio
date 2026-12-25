@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
+import { msd, season, sol } from './mars.js';
 
 const DAY = /^\d{4}-\d\d-\d\d$/, MOMENT = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?(Z|[+-]\d\d:\d\d)$/, SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const realDate = s => { const d = new Date(`${s.slice(0, 10)}T00:00:00Z`); return !isNaN(d) && d.toISOString().startsWith(s.slice(0, 10)) && !isNaN(new Date(s)); };
@@ -56,7 +57,7 @@ export function loadContent(root, { drafts = false } = {}) {
     if (!parts) return fail(file, 'must start with metadata between two --- lines'), [];
     let meta; try { meta = parseYaml(parts[1]); } catch (e) { return fail(file, `the metadata is not valid YAML. ${e.message.split('\n')[0]}`), []; }
     if (!meta || typeof meta !== 'object' || Array.isArray(meta)) return fail(file, 'the metadata is empty'), [];
-    text(file, meta, ['title', 'description']); flag(file, meta, ['draft']);
+    text(file, meta, ['title', 'description']); flag(file, meta, ['draft', 'placeholder']);
     if (meta.date == null) { if (meta.draft !== true) fail(file, '"date" is missing'); }
     else if (!MOMENT.test(meta.date) || !realDate(meta.date)) fail(file, `"date" must be a real date and time with its UTC offset, like 2026-01-31T18:30:00+05:30, not "${meta.date}"`);
     if (meta.thumbnail != null) image(file, dir, meta.thumbnail, meta.thumbnailAlt, 'thumbnail', 'thumbnailAlt');
@@ -68,6 +69,15 @@ export function loadContent(root, { drafts = false } = {}) {
   if (isFile(toolFile)) { try { tools = Object.entries(JSON.parse(fs.readFileSync(toolFile, 'utf8'))).map(([name, list]) => ({ name, tools: [...list] })); } catch (e) { fail(toolFile, `not valid. ${e.message}`); } }
   let site = {}; const siteFile = path.join(root, 'content', 'site.json');
   if (!isFile(siteFile)) fail(siteFile, 'file not found'); else { try { site = JSON.parse(fs.readFileSync(siteFile, 'utf8').replace(/^\uFEFF/, '')); } catch (e) { fail(siteFile, `not valid JSON. ${e.message}`); } if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(site?.email ?? '')) fail(siteFile, '"email" is missing or is not an email address'); for (const k of ['github', 'linkedin']) if (site?.[k] && !/^https:\/\//.test(site[k])) fail(siteFile, `"${k}" must start with https://`); }
+  /* Sol 1 is stored once, so adding or removing entries never renumbers the others */
+  const first = site?.firstEntry, live1 = entries.filter(e => !e.draft && MOMENT.test(e.date ?? ''));
+  if (first !== undefined && (!MOMENT.test(first) || !realDate(first))) fail(siteFile, `"firstEntry" must be a real date and time with its UTC offset, not "${first}"`);
+  else if (live1.length && first === undefined) fail(siteFile, '"firstEntry" is missing. Set it to the date of the first published entry, which is Sol 1');
+  else for (const e of entries) if (MOMENT.test(e.date ?? '') && realDate(e.date)) {
+    const n = first === undefined ? 0 : sol(e.date, first), { ls, my } = season(e.date);
+    if (n < 1 && !e.draft) fail(e.file, `"date" is before Sol 1. "firstEntry" in content/site.json is ${first}`);
+    e.mars = { sol: n < 1 ? null : n, my, ls: (Math.floor(ls * 10) / 10).toFixed(1), msd: msd(e.date) };
+  }
   if (problems.length) throw new ContentError(problems);
 
   const shown = list => list.filter(x => drafts || !x.draft), time = x => x.date ? +new Date(x.date) : Infinity;

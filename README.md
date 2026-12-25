@@ -24,7 +24,8 @@ The entry starts here.
 ```
 
 - **Required:** `title`, `description` and `date`, with the UTC offset. A draft can leave out the date.
-- **Optional:** `topic`, and `thumbnail` with `thumbnailAlt`.
+- **Optional:** `topic`, `thumbnail` with `thumbnailAlt`, and `placeholder: true` to label a stand-in entry.
+- **Martian dates** are worked out for you. Sol 1 is the day in `firstEntry`, in `content/site.json`. If you change the first entry’s date, change `firstEntry` to match; otherwise leave it alone, so old entries keep their numbers.
 - **To publish:** delete the `draft` line. Drafts never reach the built site, but anyone can read them in a public repository.
 - **Images:** `![description](images/photo.jpg "Caption")` on its own line. Add `#right` or `#left` after the file name to wrap text around it.
 - **Interactive figures:** `[figure:name]` on its own line. They are written in `src/figures.js`.
@@ -54,3 +55,7 @@ If something is missing, the build stops and names the file. Alternative text ca
 
 - Goldstone antenna: NASA/JPL-Caltech, PIA17790. It is cropped or toned. NASA imagery is generally free to use, but its logos and any implied endorsement are not.
 - Fonts are open source under the SIL Open Font License, installed through Fontsource.
+
+## Publishing
+
+Every push to `main` runs the tests, builds the site and publishes it at https://welpiskelp.github.io/portfolio/ (`.github/workflows/publish.yml`). If a test or the build fails, the live site stays as it was.

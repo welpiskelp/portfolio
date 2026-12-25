@@ -13,7 +13,7 @@ const ENTRY = '---\ntitle: "Day one: it works"\ndescription: A first entry.\ndat
 /* A throwaway site with one good project and one good entry, then whatever the test changes */
 function site(t, files = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-')); t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  const all = { ...Object.fromEntries(['home', 'transmitter'].map(n => [`src/pages/${n}.html`, fs.readFileSync(path.join(repo, `src/pages/${n}.html`), 'utf8')])), 'content/site.json': '{"email":"me@example.org","github":"https://github.com/me"}',
+  const all = { ...Object.fromEntries(['home', 'transmitter'].map(n => [`src/pages/${n}.html`, fs.readFileSync(path.join(repo, `src/pages/${n}.html`), 'utf8')])), 'content/site.json': '{"email":"me@example.org","github":"https://github.com/me","firstEntry":"2025-01-01T00:00:00Z"}',
     'content/tools.json': '{"Programming":["Python"]}',
     'content/projects/test-rig/project.json': JSON.stringify(PROJECT), 'content/projects/test-rig/index.html': '<h1>{{title}}</h1>{{image}}{{tools}}', 'content/projects/test-rig/images/main.png': 'x',
     'content/blog/day-one/index.md': ENTRY, ...files };
@@ -98,4 +98,17 @@ test('the contact address comes from site.json, and a bad one stops the build', 
 test('placeholder pictures are labelled, and projects link to each other', t => {
   const root = site(t, { ...project({ gallery: [{ src: 'images/main.png', alt: 'A sketch', caption: 'Soon.', placeholder: true }] }), 'content/projects/test-rig/index.html': '{{gallery}}', 'content/projects/other/project.json': JSON.stringify({ ...PROJECT, title: 'Other', date: '2026-01-01' }), 'content/projects/other/index.html': 'x', 'content/projects/other/images/main.png': 'x' });
   const html = pages(root).get('projects/test-rig/index.html')(); assert.match(html, /<b>Placeholder\.<\/b> Soon\./); assert.match(html, /href="\/portfolio\/projects\/other\/">Next: Other/);
+});
+
+const SITE = o => ({ 'content/site.json': JSON.stringify({ email: 'me@example.org', firstEntry: '2026-01-31T18:30:00+05:30', ...o }) });
+test('entries carry a sol heading and both dates', t => {
+  const p = pages(site(t, SITE())); for (const f of ['blog/index.html', 'blog/day-one/index.html']) { const h = p.get(f)(); assert.match(h, /Log entry: Sol 1</); assert.match(h, /31 January 2026, 18:30 UTC\+05:30/); assert.match(h, /MY<\/abbr> 38, <abbr title="Solar longitude">Ls<\/abbr> \d+\.\d°/); }
+});
+test('later entries and drafts never renumber earlier ones', t => {
+  const at = (d, x = '') => `---\ntitle: T\ndescription: D\ndate: ${d}\n${x}---\nx\n`, sols = files => Object.fromEntries(loadContent(site(t, { ...SITE(), ...files }), { drafts: true }).entries.map(e => [e.slug, e.mars?.sol]));
+  const before = sols({ 'content/blog/b/index.md': at('2026-02-10T12:00:00Z') }), after = sols({ 'content/blog/b/index.md': at('2026-02-10T12:00:00Z'), 'content/blog/c/index.md': at('2026-05-10T12:00:00Z'), 'content/blog/early-draft/index.md': at('2025-06-01T12:00:00Z', 'draft: true\n') });
+  assert.equal(after['day-one'], 1); assert.equal(after.b, before.b); assert.ok(after.c > after.b); assert.equal(after['early-draft'], null);
+});
+test('an entry before Sol 1, or a missing first date, stops the build', t => {
+  stops(t, SITE({ firstEntry: '2026-03-01T00:00:00Z' }), /day-one\/index\.md: "date" is before Sol 1/); stops(t, SITE({ firstEntry: undefined }), /site\.json: "firstEntry" is missing/); stops(t, SITE({ firstEntry: 'soon' }), /site\.json: "firstEntry" must be/);
 });

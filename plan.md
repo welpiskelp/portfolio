@@ -64,11 +64,11 @@
 - [ ] No placeholder dates or pictures left. `npm run build` lists the ones that remain
 - [x] Custom pages keep the shared bar, fonts and colours
 
-## Phase 4: Blog and Mars log (FR-05 to 08, 10, 26 to 28; NFR-06)
+## Phase 4: Blog and Mars log (FR-05 to 08, 10, 26 to 28; NFR-06) (done, 25 December 2026)
 **Needed before entry**
 - [x] Phase 2 passed (this phase can run before Phase 3)
-- [ ] At least one entry you approve for publication, with its date and time. All three posts are drafts, so without one the live blog is empty and Sol 1 is undefined
-- [ ] A thumbnail for each published entry
+- [x] A first entry: a labelled placeholder dated 26 December 2026, 12:00 IST, which is Sol 1. Still to do: replace it with a real log
+- [x] A thumbnail for each published entry (a placeholder for now)
 
 **Work**
 - Write the Martian date module, tests first.
@@ -76,10 +76,10 @@
 - Add the scroll-linked landing rocket.
 
 **Exit check**
-- [ ] 6 January 2000, 00:00 UTC gives MSD 44796.0 and Ls 277.2° to one decimal place, in MY 24 (the exact MSD is 44795.9998, so the test must round, not floor)
-- [ ] Adding a later entry leaves earlier Sol numbers unchanged
-- [ ] Entries are newest first, and text size, light and dark, and reading progress all work
-- [ ] The rocket lands at the end of the list, climbs on scroll up, never covers text, and starts landed with reduced motion
+- [x] 6 January 2000, 00:00 UTC gives MSD 44796.0 and Ls 277.2° to one decimal place, in MY 24 (the exact MSD is 44795.9998, so the test must round, not floor)
+- [x] Adding a later entry leaves earlier Sol numbers unchanged
+- [x] Entries are newest first, and text size, light and dark, and reading progress all work
+- [x] The rocket lands at the end of the list, climbs on scroll up, never covers text, and starts landed with reduced motion
 
 ## Phase 5: Quality and launch (NFR-02 to 10)
 **Needed before entry**

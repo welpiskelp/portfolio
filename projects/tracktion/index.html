@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tracktion. Research Facility 001</title>
+  <meta name="description" content="Schedules trains running both ways on multi-track railways, keeping priority-weighted delay low." />
+  <meta name="theme-color" content="#1a1511" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4d8b6'/%3E%3Crect x='4' y='5' width='24' height='20' rx='5' fill='%231d2116'/%3E%3Cpath d='M7 16h5l2-6 4 11 2-5h5' stroke='%23cbd68f' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  <script>/* Without this class the page shows its plain, finished state. It is taken away again if the scripts don't start. */
+  document.documentElement.classList.add('js'); setTimeout(function () { if (!window.labReady) document.documentElement.classList.remove('js'); }, 5000);</script>
+  <script type="module" crossorigin src="/portfolio/assets/projects-tracktion-OYhADY9q.js"></script>
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/dom-D-y211Ke.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/shared-iOn5Pjpt.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/projects-CuxWdOVU.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/gsap-B-kaMygS.js">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/shared-BNw6_Cnb.css">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/projects-DaiecXNj.css">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/projects-tracktion-4eaPJdBB.css">
+</head>
+<body class="archive-room">
+  <a class="skip" href="#project">Skip to the project</a>
+  <nav class="annun" aria-label="Main"><a href="/portfolio/">Home</a><a href="/portfolio/projects/" aria-current="page">Projects</a><a href="/portfolio/blog/">Blog</a><a href="/portfolio/reach-out/">Reach Out</a></nav>
+
+  <main class="project p-tracktion" id="project">
+<header class="tk-head"><h1>Tracktion</h1><p class="lead">Schedules trains running both ways on multi-track railways, keeping priority-weighted delay low.</p></header>
+<section class="tk-panel js-only">
+  <div class="tk-line js-only"><svg viewBox="0 0 900 250" role="img" aria-label="Two parallel tracks with a crossover. The train acts on what it sees nearby."></svg></div>
+  <div class="tk-desk p-ctl js-only">
+    <div><h3 id="tk-c">Traffic nearby</h3><div role="group" aria-labelledby="tk-c" class="tk-cong"></div></div>
+    <div><h3 id="tk-p">Train priority</h3><div role="group" aria-labelledby="tk-p" class="tk-prio"></div></div>
+    <p class="tk-say" aria-live="polite"></p>
+  </div>
+  <p class="note">The actions and numbers in this demo are made up, to show how a table like this is used. They are not the trained policy.</p>
+</section>
+<div class="tk-cols">
+  <section class="js-only"><h2>The whole table</h2><p>A train looks up its row and takes the action with the highest number.</p><div class="tk-scroll" tabindex="0" role="region" aria-label="Example table of values"><table></table></div></section>
+  <section><h2>Method</h2><p>Learns from local congestion and train priority, so the same policy can be reused on other networks.</p><div class="main-image"><svg role="img" aria-label="Three railway tracks joined by crossovers, above a grid of learned values" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" stroke="#2b2219" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="Courier Prime, monospace" font-size="14">
+<path data-d pathLength="1" d="M20 52H380"/>
+<path data-d pathLength="1" d="M20 59H380"/>
+<path data-d pathLength="1" d="M20 92H380"/>
+<path data-d pathLength="1" d="M20 99H380"/>
+<path data-d pathLength="1" d="M20 132H380"/>
+<path data-d pathLength="1" d="M20 139H380"/>
+<path data-d pathLength="1" d="M28 48V63M44 48V63M60 48V63M76 48V63M92 48V63M108 48V63M124 48V63M140 48V63M156 48V63M172 48V63M188 48V63M204 48V63M220 48V63M236 48V63M252 48V63M268 48V63M284 48V63M300 48V63M316 48V63M332 48V63M348 48V63M364 48V63M28 88V103M44 88V103M60 88V103M76 88V103M92 88V103M108 88V103M124 88V103M140 88V103M156 88V103M172 88V103M188 88V103M204 88V103M220 88V103M236 88V103M252 88V103M268 88V103M284 88V103M300 88V103M316 88V103M332 88V103M348 88V103M364 88V103M28 128V143M44 128V143M60 128V143M76 128V143M92 128V143M108 128V143M124 128V143M140 128V143M156 128V143M172 128V143M188 128V143M204 128V143M220 128V143M236 128V143M252 128V143M268 128V143M284 128V143M300 128V143M316 128V143M332 128V143M348 128V143M364 128V143"/>
+<path data-d pathLength="1" d="M92 59C116 59 124 92 148 92M236 99C260 99 268 132 292 132M148 132C172 132 180 99 204 99"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M36 40H74L84 54V60H36Z"/>
+<path data-d pathLength="1" d="M348 80H310L300 94V100H348Z"/>
+<path data-d pathLength="1" d="M62 120H100L110 134V140H62Z"/>
+<text fill="#2b2219" stroke="none" x="30" y="28" text-anchor="start">priority</text>
+<text fill="#2b2219" stroke="none" x="372" y="28" text-anchor="end">both directions</text>
+<path data-d pathLength="1" d="M112 186H292"/>
+<path data-d pathLength="1" d="M112 211H292"/>
+<path data-d pathLength="1" d="M112 236H292"/>
+<path data-d pathLength="1" d="M112 261H292"/>
+<path data-d pathLength="1" d="M112 286H292"/>
+<path data-d pathLength="1" d="M112 186V286"/>
+<path data-d pathLength="1" d="M142 186V286"/>
+<path data-d pathLength="1" d="M172 186V286"/>
+<path data-d pathLength="1" d="M202 186V286"/>
+<path data-d pathLength="1" d="M232 186V286"/>
+<path data-d pathLength="1" d="M262 186V286"/>
+<path data-d pathLength="1" d="M292 186V286"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M179 199l5 6l11 -13"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M239 224l5 6l11 -13"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M149 249l5 6l11 -13"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M209 274l5 6l11 -13"/>
+<text fill="#2b2219" stroke="none" x="202" y="176" text-anchor="middle">actions</text>
+<text fill="#2b2219" stroke="none" x="102" y="240" text-anchor="end">states</text>
+<text fill="#2b2219" stroke="none" x="202" y="308" text-anchor="middle">Q-table</text>
+</svg></div></section>
+</div>
+<section class="tk-facts"><div><h2>Built with</h2><ul class="tools"><li>Python</li></ul></div><div><h2>Date</h2><p>To be confirmed</p></div></section>
+<section><h2>Gallery</h2><div class="gallery"><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNjQwIiB3aWR0aD0iOTYwIiBoZWlnaHQ9IjY0MCI+PHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI2NDAiIGZpbGw9IiNkOWM3OWMiLz48cGF0aCBkPSJNMCAwTDk2MCA2NDBNOTYwIDBMMCA2NDAiIHN0cm9rZT0iI2I5YTY3MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIyMjE5IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE1MCAxNzBIODEwTTE1MCAyNzBIODEwTTE1MCAzNzBIODEwTTMwMCAxNzBMNDAwIDI3ME01NjAgMjcwTDY2MCAzNzAiLz48L2c+PHJlY3QgeD0iMjMwIiB5PSI1MjgiIHdpZHRoPSI1MDAiIGhlaWdodD0iNjQiIGZpbGw9IiNlZWUzYzMiIHN0cm9rZT0iI2EzNGExOSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iNDgwIiB5PSI1NzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJDb3VyaWVyIFByaW1lLCBDb3VyaWVyIE5ldywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjMwIiBmaWxsPSIjOGEzYTEwIj5QbGFjZWhvbGRlciBpbWFnZTwvdGV4dD48L3N2Zz4K" alt="Placeholder sketch of the railway network" loading="lazy"><figcaption><b>Placeholder.</b> A map of the simulated network will go here.</figcaption></figure><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNjQwIiB3aWR0aD0iOTYwIiBoZWlnaHQ9IjY0MCI+PHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI2NDAiIGZpbGw9IiNkOWM3OWMiLz48cGF0aCBkPSJNMCAwTDk2MCA2NDBNOTYwIDBMMCA2NDAiIHN0cm9rZT0iI2I5YTY3MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIyMjE5IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTI0MCA5MFY0MjBINzQwTTI2MCAzODBMMzYwIDMwMEw0NTAgMzIwTDU2MCAyMTBMNzIwIDE1MCIvPjwvZz48cmVjdCB4PSIyMzAiIHk9IjUyOCIgd2lkdGg9IjUwMCIgaGVpZ2h0PSI2NCIgZmlsbD0iI2VlZTNjMyIgc3Ryb2tlPSIjYTM0YTE5IiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSI0ODAiIHk9IjU3MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkNvdXJpZXIgUHJpbWUsIENvdXJpZXIgTmV3LCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiM4YTNhMTAiPlBsYWNlaG9sZGVyIGltYWdlPC90ZXh0Pjwvc3ZnPgo=" alt="Placeholder sketch of a delay chart" loading="lazy"><figcaption><b>Placeholder.</b> A chart of delay during training will go here.</figcaption></figure><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNjQwIiB3aWR0aD0iOTYwIiBoZWlnaHQ9IjY0MCI+PHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI2NDAiIGZpbGw9IiNkOWM3OWMiLz48cGF0aCBkPSJNMCAwTDk2MCA2NDBNOTYwIDBMMCA2NDAiIHN0cm9rZT0iI2I5YTY3MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIyMjE5IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTI0MCA5MFY0MjBINzQwTTI2MCA0MDBMNTIwIDExME00MDAgNDAwTDY2MCAxMTBNMjYwIDExMEw1NjAgNDAwIi8+PC9nPjxyZWN0IHg9IjIzMCIgeT0iNTI4IiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjY0IiBmaWxsPSIjZWVlM2MzIiBzdHJva2U9IiNhMzRhMTkiIHN0cm9rZS13aWR0aD0iNCIvPjx0ZXh0IHg9IjQ4MCIgeT0iNTcxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQ291cmllciBQcmltZSwgQ291cmllciBOZXcsIG1vbm9zcGFjZSIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzhhM2ExMCI+UGxhY2Vob2xkZXIgaW1hZ2U8L3RleHQ+PC9zdmc+Cg==" alt="Placeholder sketch of a train graph" loading="lazy"><figcaption><b>Placeholder.</b> A graph of train movements will go here.</figcaption></figure></div></section>
+<nav class="more" aria-label="More projects"><a href="/portfolio/projects/">All projects</a><a href="/portfolio/projects/rop-detection/">Next: ROP Detection</a></nav>
+  </main>
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>

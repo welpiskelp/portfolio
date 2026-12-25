@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ROP Detection. Research Facility 001</title>
+  <meta name="description" content="Screens retinal images for retinopathy of prematurity, a major cause of preventable childhood blindness." />
+  <meta name="theme-color" content="#1a1511" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4d8b6'/%3E%3Crect x='4' y='5' width='24' height='20' rx='5' fill='%231d2116'/%3E%3Cpath d='M7 16h5l2-6 4 11 2-5h5' stroke='%23cbd68f' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  <script>/* Without this class the page shows its plain, finished state. It is taken away again if the scripts don't start. */
+  document.documentElement.classList.add('js'); setTimeout(function () { if (!window.labReady) document.documentElement.classList.remove('js'); }, 5000);</script>
+  <script type="module" crossorigin src="/portfolio/assets/projects-rop-detection-BUbj3oCZ.js"></script>
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/dom-D-y211Ke.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/shared-iOn5Pjpt.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/projects-CuxWdOVU.js">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/shared-BNw6_Cnb.css">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/projects-DaiecXNj.css">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/projects-rop-detection-SYAsuYfl.css">
+</head>
+<body class="archive-room">
+  <a class="skip" href="#project">Skip to the project</a>
+  <nav class="annun" aria-label="Main"><a href="/portfolio/">Home</a><a href="/portfolio/projects/" aria-current="page">Projects</a><a href="/portfolio/blog/">Blog</a><a href="/portfolio/reach-out/">Reach Out</a></nav>
+
+  <main class="project p-rop-detection" id="project">
+<div class="rp-top">
+  <div class="rp-lamp"><div class="main-image"><svg role="img" aria-label="Retinal image with vessels spreading from the optic disc and a ridge at their edge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" stroke="#2b2219" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="Courier Prime, monospace" font-size="14">
+<path data-d pathLength="1" d="M66 156a134 134 0 1 0 268 0a134 134 0 1 0 -268 0"/>
+<path data-d pathLength="1" d="M245 158a17 17 0 1 0 34 0a17 17 0 1 0 -34 0"/>
+<path data-d pathLength="1" d="M254 158a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/>
+<path data-d pathLength="1" d="M157 160a11 11 0 1 0 22 0a11 11 0 1 0 -22 0"/>
+<path data-d pathLength="1" d="M256 143C240 92 190 66 138 78"/>
+<path data-d pathLength="1" d="M250 146C222 116 176 104 122 118"/>
+<path data-d pathLength="1" d="M256 174C240 224 190 246 138 234"/>
+<path data-d pathLength="1" d="M250 170C222 198 176 210 122 196"/>
+<path data-d pathLength="1" d="M268 142C276 104 268 70 240 42"/>
+<path data-d pathLength="1" d="M268 174C276 212 268 244 240 272"/>
+<path data-d pathLength="1" d="M279 154C298 148 312 134 322 114"/>
+<path data-d pathLength="1" d="M279 163C298 168 312 182 322 202"/>
+<path data-d pathLength="1" d="M208 82C196 64 180 54 164 50"/>
+<path data-d pathLength="1" d="M206 119C192 128 174 132 152 134"/>
+<path data-d pathLength="1" d="M208 233C196 250 180 260 164 264"/>
+<path data-d pathLength="1" d="M206 197C192 188 174 186 152 184"/>
+<path data-d pathLength="1" d="M272 92C284 80 292 70 294 58"/>
+<path data-d pathLength="1" d="M272 224C284 234 292 246 294 256"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M126 52C92 92 88 216 122 262"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M118 58C84 96 80 214 114 258"/>
+<path data-d pathLength="1" d="M90 156H44"/>
+<text fill="#2b2219" stroke="none" x="8" y="148" text-anchor="start">ridge</text>
+<path data-d pathLength="1" d="M279 158H350"/>
+<text fill="#2b2219" stroke="none" x="392" y="148" text-anchor="end">disc</text>
+</svg></div></div>
+  <header><h1>ROP Detection</h1><p class="lead">Screens retinal images for retinopathy of prematurity, a major cause of preventable childhood blindness.</p>
+    <dl class="rp-num"><div><dt>Accuracy</dt><dd>86.9%</dd></div><div><dt>Sensitivity</dt><dd>77.2%</dd></div><div><dt>Specificity</dt><dd>87.5%</dd></div><div><dt>AUC</dt><dd>0.874</dd></div></dl>
+    <p>Results on the test set.</p></header>
+</div>
+<section class="rp-roc">
+  <div><h2>Where to draw the line</h2><p>The model gives each image a score. Lower the bar and it catches more affected babies, but sends more healthy ones to a specialist.</p>
+    <label class="js-only">Healthy babies left alone: <output></output><input type="range" min="40" max="99" step="0.5" value="87.5"></label>
+    <p class="rp-say js-only" aria-live="polite"></p><button type="button" class="js-only">Back to the tested setting</button>
+    <p class="note js-only">Only the ringed point is measured. The curve is an estimate, drawn through that point to match the reported AUC.</p>
+    <p class="rp-not"><b>This is not a medical tool.</b></p></div>
+  <svg class="js-only" viewBox="0 0 420 400" role="img" aria-label="Estimated trade-off between babies caught and healthy babies flagged"></svg>
+</section>
+<section class="rp-facts"><div><h2>Built with</h2><ul class="tools"><li>Python</li><li>PyTorch</li></ul><p>ResNet-18, transfer learning</p></div><div><h2>Date</h2><p>To be confirmed</p></div></section>
+<section><h2>Gallery</h2><div class="gallery"><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNjQwIiB3aWR0aD0iOTYwIiBoZWlnaHQ9IjY0MCI+PHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI2NDAiIGZpbGw9IiNkOWM3OWMiLz48cGF0aCBkPSJNMCAwTDk2MCA2NDBNOTYwIDBMMCA2NDAiIHN0cm9rZT0iI2I5YTY3MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIyMjE5IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTI2MCA4MFY0MzBINzAwTTI2MCA0MzBDMjkwIDE4MCA0MjAgMTEwIDcwMCA5ME0yNjAgNDMwTDcwMCA5MCIgLz48L2c+PHJlY3QgeD0iMjMwIiB5PSI1MjgiIHdpZHRoPSI1MDAiIGhlaWdodD0iNjQiIGZpbGw9IiNlZWUzYzMiIHN0cm9rZT0iI2EzNGExOSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iNDgwIiB5PSI1NzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJDb3VyaWVyIFByaW1lLCBDb3VyaWVyIE5ldywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjMwIiBmaWxsPSIjOGEzYTEwIj5QbGFjZWhvbGRlciBpbWFnZTwvdGV4dD48L3N2Zz4K" alt="Placeholder sketch of the ROC curve" loading="lazy"><figcaption><b>Placeholder.</b> The measured ROC curve will go here.</figcaption></figure><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNjQwIiB3aWR0aD0iOTYwIiBoZWlnaHQ9IjY0MCI+PHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI2NDAiIGZpbGw9IiNkOWM3OWMiLz48cGF0aCBkPSJNMCAwTDk2MCA2NDBNOTYwIDBMMCA2NDAiIHN0cm9rZT0iI2I5YTY3MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIyMjE5IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzIwIiB5PSI5MCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSIzMjAiLz48cGF0aCBkPSJNNDgwIDkwVjQxME0zMjAgMjUwSDY0MCIvPjwvZz48cmVjdCB4PSIyMzAiIHk9IjUyOCIgd2lkdGg9IjUwMCIgaGVpZ2h0PSI2NCIgZmlsbD0iI2VlZTNjMyIgc3Ryb2tlPSIjYTM0YTE5IiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSI0ODAiIHk9IjU3MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkNvdXJpZXIgUHJpbWUsIENvdXJpZXIgTmV3LCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiM4YTNhMTAiPlBsYWNlaG9sZGVyIGltYWdlPC90ZXh0Pjwvc3ZnPgo=" alt="Placeholder sketch of the confusion matrix" loading="lazy"><figcaption><b>Placeholder.</b> The confusion matrix will go here.</figcaption></figure><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNjQwIiB3aWR0aD0iOTYwIiBoZWlnaHQ9IjY0MCI+PHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI2NDAiIGZpbGw9IiNkOWM3OWMiLz48cGF0aCBkPSJNMCAwTDk2MCA2NDBNOTYwIDBMMCA2NDAiIHN0cm9rZT0iI2I5YTY3MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIyMjE5IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMjUwIiByPSI5MCIvPjxjaXJjbGUgY3g9IjcxMCIgY3k9IjI1MCIgcj0iOTAiLz48cGF0aCBkPSJNMzcwIDI1MEg1OTBNNTUwIDIxMEw1OTAgMjUwTDU1MCAyOTAiLz48L2c+PHJlY3QgeD0iMjMwIiB5PSI1MjgiIHdpZHRoPSI1MDAiIGhlaWdodD0iNjQiIGZpbGw9IiNlZWUzYzMiIHN0cm9rZT0iI2EzNGExOSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iNDgwIiB5PSI1NzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJDb3VyaWVyIFByaW1lLCBDb3VyaWVyIE5ldywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjMwIiBmaWxsPSIjOGEzYTEwIj5QbGFjZWhvbGRlciBpbWFnZTwvdGV4dD48L3N2Zz4K" alt="Placeholder sketch of the image pipeline" loading="lazy"><figcaption><b>Placeholder.</b> The steps from scan to model input will go here.</figcaption></figure></div></section>
+<nav class="more" aria-label="More projects"><a href="/portfolio/projects/">All projects</a><a href="/portfolio/projects/skillsync/">Next: SkillSync</a></nav>
+  </main>
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>

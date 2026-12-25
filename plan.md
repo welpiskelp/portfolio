@@ -1,24 +1,24 @@
 # Portfolio website: phase-by-phase plan
 
-**Repository:** https://github.com/welpiskelp/portfolio.git (reachable, and empty as of 25 December 2026)
+**Repository:** https://github.com/welpiskelp/portfolio.git (public, `main` branch)
 
 **Approach:** keep the `retro-science-lab` prototype (Vite, GSAP, marked) and add a small build plugin that turns `content/` into real HTML pages. A phase starts only when its entry list is met, and ends only when every exit check passes.
 
-## Phase 0: Repository and baseline
+## Phase 0: Repository and baseline (done, 25 December 2026)
 **Needed before entry**
-- [ ] Your go-ahead to push to the repository, and GitHub sign-in working on this computer
-- [ ] Public or private? In a public repository, anyone can read draft posts in the source, even though the site hides them
+- [x] Your go-ahead to push to the repository, and GitHub sign-in working on this computer
+- [x] Repository visibility: public, so anyone can read draft posts in the source, even though the site will hide them
 
 **Work**
 - Move the prototype to the repository root, with `requirements.md` and `plan.md`. Commit it unchanged, then push.
 
 **Exit check**
-- [ ] A fresh clone installs, builds and looks the same as the prototype
-- [ ] No `node_modules`, build output or private details are in the repository
+- [x] A fresh clone installs, builds and looks the same as the prototype (its build output is identical)
+- [x] No `node_modules`, build output or private details are in the repository
 
 ## Phase 1: Publishing system (FR-09 to FR-18, 20, 29, 30; NFR-01, 05, 08)
 **Needed before entry**
-- [ ] Phase 0 passed
+- [x] Phase 0 passed
 - [ ] Site address chosen. GitHub Pages would give `welpiskelp.github.io/portfolio/`; a custom domain or another host would give a root address. Until then, I'd keep the base path as one setting
 
 **Work**

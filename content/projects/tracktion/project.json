@@ -1,0 +1,18 @@
+{
+  "title": "Tracktion",
+  "description": "Schedules trains running both ways on multi-track railways, keeping priority-weighted delay low.",
+  "date": "2026-01-02",
+  "datePlaceholder": true,
+  "tools": [
+    "Python"
+  ],
+  "builtWith": "Python, discrete-event simulation",
+  "image": "images/schematic.svg",
+  "imageAlt": "Three railway tracks joined by crossovers, above a grid of learned values",
+  "gallery": [],
+  "fact": {
+    "label": "Method",
+    "text": "Learns from local congestion and train priority, so the same policy can be reused on other networks."
+  },
+  "stamp": "Q-learning"
+}

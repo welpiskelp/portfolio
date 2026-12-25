@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" stroke="#2b2219" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="Courier Prime, monospace" font-size="14">
+<path data-d pathLength="1" d="M101 58L299 40"/>
+<path data-d pathLength="1" d="M101 58L299 92"/>
+<path data-d pathLength="1" d="M101 58L299 144"/>
+<path data-d pathLength="1" d="M101 58L299 196"/>
+<path data-d pathLength="1" d="M101 116L299 40"/>
+<path data-d pathLength="1" d="M101 116L299 92"/>
+<path data-d pathLength="1" d="M101 116L299 196"/>
+<path data-d pathLength="1" d="M101 174L299 40"/>
+<path data-d pathLength="1" d="M101 174L299 92"/>
+<path data-d pathLength="1" d="M101 174L299 144"/>
+<path data-d pathLength="1" d="M101 174L299 196"/>
+<path data-d pathLength="1" d="M68 58a16 16 0 1 0 32 0a16 16 0 1 0 -32 0"/>
+<path data-d pathLength="1" d="M79.5 54a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"/>
+<path data-d pathLength="1" d="M75 68Q84 56 93 68"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M68 116a16 16 0 1 0 32 0a16 16 0 1 0 -32 0"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M79.5 112a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M75 126Q84 114 93 126"/>
+<path data-d pathLength="1" d="M68 174a16 16 0 1 0 32 0a16 16 0 1 0 -32 0"/>
+<path data-d pathLength="1" d="M79.5 170a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"/>
+<path data-d pathLength="1" d="M75 184Q84 172 93 184"/>
+<path data-d pathLength="1" d="M300 40a16 16 0 1 0 32 0a16 16 0 1 0 -32 0"/>
+<path data-d pathLength="1" d="M311.5 36a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"/>
+<path data-d pathLength="1" d="M307 50Q316 38 325 50"/>
+<path data-d pathLength="1" d="M300 92a16 16 0 1 0 32 0a16 16 0 1 0 -32 0"/>
+<path data-d pathLength="1" d="M311.5 88a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"/>
+<path data-d pathLength="1" d="M307 102Q316 90 325 102"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M300 144a16 16 0 1 0 32 0a16 16 0 1 0 -32 0"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M311.5 140a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M307 154Q316 142 325 154"/>
+<path data-d pathLength="1" d="M300 196a16 16 0 1 0 32 0a16 16 0 1 0 -32 0"/>
+<path data-d pathLength="1" d="M311.5 192a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"/>
+<path data-d pathLength="1" d="M307 206Q316 194 325 206"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M101 116L299 144"/>
+<text fill="#2b2219" stroke="none" x="84" y="24" text-anchor="middle">mentees</text>
+<text fill="#2b2219" stroke="none" x="316" y="15" text-anchor="middle">mentors</text>
+<g class="sm" font-size="12.5">
+<path data-d pathLength="1" d="M40 246H102M40 240V252M102 240V252"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M88 238V254"/>
+<text fill="#2b2219" stroke="none" x="71" y="276" text-anchor="middle">similarity</text>
+</g>
+<g class="sm" font-size="12.5">
+<path data-d pathLength="1" d="M128 246H190M128 240V252M190 240V252"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M162 238V254"/>
+<text fill="#2b2219" stroke="none" x="159" y="276" text-anchor="middle">complement</text>
+</g>
+<g class="sm" font-size="12.5">
+<path data-d pathLength="1" d="M216 246H278M216 240V252M278 240V252"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M258 238V254"/>
+<text fill="#2b2219" stroke="none" x="247" y="276" text-anchor="middle">experience</text>
+</g>
+<g class="sm" font-size="12.5">
+<path data-d pathLength="1" d="M304 246H366M304 240V252M366 240V252"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M330 238V254"/>
+<text fill="#2b2219" stroke="none" x="335" y="276" text-anchor="middle">diversity</text>
+</g>
+</svg>

@@ -1,20 +1,52 @@
-# Retro-futuristic Science Lab
+# Portfolio: Research Facility 001
 
 ```sh
 npm install
-npm run dev
+npm run dev      # write and preview, drafts included
+npm test         # check the publishing system
+npm run build    # make the published site in dist, without drafts
 ```
 
-## Where to edit
+The development address is http://localhost:5104/portfolio/. The `/portfolio/` part is `base` in `vite.config.js`. Use `/` for a custom domain.
 
-- Text: `index.html`. Boot log, archive cards and instrument contents: `src/main.js`.
-- Blog posts: Markdown files in `src/posts`. Add a file and it appears on `blog.html`. The number in the file name sets the order. Give it a `date:` line to replace the Draft label.
-- Images inside posts: put the file in `src/posts/images`, then write `![description](images/photo.jpg "Caption")` on its own line. Add `#right` or `#left` after the file name to wrap text around it. `03-apogee.md` has both kinds.
-- Figures inside posts: `src/figures.js`, placed with `[figure:name]`.
+## Add a blog entry
+
+Make a folder in `content/blog`. Its name becomes the address, so use lowercase letters, numbers and hyphens. Put the text in `index.md` and pictures in `images`.
+
+```md
+---
+title: Finding the top of a flight
+description: A rocket has to know when it stops climbing.
+date: 2026-01-31T18:30:00+05:30
+draft: true
+---
+The entry starts here.
+```
+
+- **Required:** `title`, `description` and `date`, with the UTC offset. A draft can leave out the date.
+- **Optional:** `topic`, and `thumbnail` with `thumbnailAlt`.
+- **To publish:** delete the `draft` line. Drafts never reach the built site, but anyone can read them in a public repository.
+- **Images:** `![description](images/photo.jpg "Caption")` on its own line. Add `#right` or `#left` after the file name to wrap text around it.
+- **Interactive figures:** `[figure:name]` on its own line. They are written in `src/figures.js`.
+- **Links to other pages:** start from the top of the site, like `/projects/tracktion/`.
+
+## Add a project
+
+Make a folder in `content/projects` with these files:
+
+- **`project.json`** needs `title`, `description`, `date` (like `2026-01-31`), `tools`, `image` and `imageAlt`. It can also have `gallery` (a list of `src`, `alt` and `caption`), `builtWith`, `fact` (`label` and `text`), `stamp` and `draft`. `datePlaceholder: true` shows the date as "To be confirmed".
+- **`index.html`** is the project's own page, without the `<html>`, `<head>` or navigation, which are added for you. It can have its own styles and scripts. `{{title}}`, `{{description}}`, `{{date}}`, `{{tools}}`, `{{image}}` and `{{gallery}}` are filled in from `project.json`.
+
+If something is missing, the build stops and names the file. Alternative text can be `""` for a purely decorative image in `project.json` or a thumbnail.
+
+## Where everything else is
+
+- Home page text: `src/pages/home.html`. Each instrument has its own file in `src/home`.
+- Research interests and flight notes: `src/data`.
 - Slide viewer: drop images in `src/slides`. The file name is the title, so `rocket-2022.jpg` shows as "rocket-2022". Start names with `01-`, `02-` to set the order.
-- Tool index: `TOOLS` in `src/main.js`. The list after each tool names the projects that used it.
-- Flight recorder: the notes for each phase are in `PHASES`, in `src/main.js`. The curve is simulated and scaled to `PEAK`.
-- Schematics: `src/drawings.js`.
+- Tool index: `content/tools.json` sorts the tools into drawers. The links to projects come from each `project.json`.
+- Flight recorder: the curve is simulated and scaled to `PEAK`, in `src/home/flight.js`.
+- Publishing system: `build`.
 
 ## Credits
 

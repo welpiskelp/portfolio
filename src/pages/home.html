@@ -1,18 +1,3 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Research Facility 001. Aarush</title>
-  <meta name="description" content="Aarush’s portfolio as a dormant research facility. Scroll to bring it back online." />
-  <meta name="theme-color" content="#1a1511" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4d8b6'/%3E%3Crect x='4' y='5' width='24' height='20' rx='5' fill='%231d2116'/%3E%3Cpath d='M7 16h5l2-6 4 11 2-5h5' stroke='%23cbd68f' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
-  <script type="module" src="/src/main.js"></script>
-</head>
-<body>
-  <a class="skip" href="#transmission">Skip to contact</a>
-  <nav class="annun" aria-label="Facility systems"><a href="#init">Power</a><a href="#archive">Archive</a><a href="#lab">Laboratory</a><a href="#transmission">Transmitter</a><a class="room-link" href="./blog.html">Notes</a></nav>
-
   <main>
   <section id="init">
     <div class="console">
@@ -37,27 +22,27 @@
 
   <section id="archive">
     <div class="arc-pin">
-      <div class="arc-head"><h2>Research archive</h2><p>Three experiments, pulled from the drawer: one on people, one on trains, one on eyes.</p><div class="tabs" role="group" aria-label="Go to an experiment"></div></div>
-      <div class="drawer"><div class="cards"></div><div class="front" aria-hidden="true"><span class="label">Experiments <br>001 to 003</span><span class="pull"></span></div></div>
+      <div class="arc-head"><h2>Research archive</h2><p>Experiments, pulled from the drawer. <a href="{{projects}}">Open the full archive</a></p><div class="tabs js-only" role="group" aria-label="Go to an experiment"></div></div>
+      <div class="drawer"><div class="cards">{{cards}}</div><div class="front" aria-hidden="true"><span class="label">{{drawer-label}}</span><span class="pull"></span></div></div>
     </div>
   </section>
 
   <section id="lab">
     <header class="lab-head"><h2>Laboratory</h2><p>The instruments I use, and the things I point them at. Everything here turns or drags.</p></header>
     <div class="rack">
-      <div class="unit scope">
+      <div class="unit scope js-only">
         <div class="scr"><img alt="" /><canvas aria-hidden="true"></canvas></div>
         <div class="ctl"><h3>Slide viewer</h3><p class="slide-t" aria-live="polite"></p>
           <div class="dial-w"><button class="dial" type="button" aria-label="Next slide"><i></i></button><p><span class="slide-n"></span><br>Turn the knob</p></div></div>
       </div>
-      <div class="unit orrery"><h3>Research interests</h3><svg viewBox="-200 -196 400 392" role="img" aria-label="An orbital diagram of research interests around a central question"></svg><label>Turn the clock<input type="range" min="0" max="1000" value="120" /></label><p class="orr-t" aria-live="polite">Pick an orbit to read about it.</p></div>
+      <div class="unit orrery"><h3>Research interests</h3><svg viewBox="-200 -196 400 392" role="img" aria-label="An orbital diagram of research interests around a central question"></svg><label>Turn the clock<input type="range" min="0" max="1000" value="120" /></label><p class="orr-t" aria-live="polite">Pick an orbit to read about it.</p>{{interests}}</div>
       <div class="unit flight">
         <div class="fl-paper"><canvas aria-hidden="true"></canvas></div>
-        <div class="fl-side"><h3>Flight recorder</h3><p class="fl-read"><b class="fl-alt"></b><span class="fl-time"></span></p><div class="fl-note"></div></div>
+        <div class="fl-side"><h3>Flight recorder</h3><p class="fl-read"><b class="fl-alt"></b><span class="fl-time"></span></p><div class="fl-note"></div>{{phases}}</div>
         <div class="fl-ctl"><div class="fl-ph" role="group" aria-label="Flight phases"></div><label>Pull the paper<input type="range" min="0" max="1000" step="10" value="0" /></label><button type="button" class="fl-go">Fly it again</button></div>
         <p class="fl-cap">The peak is from the real flight. The curve is a simulation drawn to match it.</p>
       </div>
-      <div class="unit index"><h3>Tool index</h3><p class="ix-lead">Pick a project to see its tools, or a tool to see where I used it.</p><div class="ix-pr" role="group" aria-label="Projects"></div><div class="ix-files"></div><svg class="ix-card" viewBox="0 0 700 214" aria-hidden="true"></svg><p class="ix-t" aria-live="polite"></p></div>
+      <div class="unit index"><h3>Tool index</h3>{{tools}}<p class="ix-lead js-only">Pick a project to see its tools, or a tool to see where I used it.</p><div class="ix-pr" role="group" aria-label="Projects"></div><div class="ix-files"></div><svg class="ix-card" viewBox="0 0 700 214" aria-hidden="true"></svg><p class="ix-t" aria-live="polite"></p></div>
     </div>
   </section>
 
@@ -75,11 +60,8 @@
         <div class="tapebox"><canvas aria-hidden="true"></canvas></div>
         <div class="keys"><button class="send" type="submit">Transmit</button><p class="note" role="status">Opens in your email app, addressed to hello@example.com</p></div>
       </form>
-      <p class="links"><a href="./blog.html">Read the lab notes</a><a href="mailto:hello@example.com">hello@example.com</a><a href="https://github.com/">GitHub</a><a href="https://www.linkedin.com/">LinkedIn</a></p>
+      <p class="links"><a href="{{blog}}">Read the lab notes</a><a href="mailto:hello@example.com">hello@example.com</a><a href="https://github.com/">GitHub</a><a href="https://www.linkedin.com/">LinkedIn</a></p>
       <p class="credit">Photographs: NASA/JPL-Caltech (Goldstone antenna), NASA Glenn (analog computer, 1951).</p>
     </div>
   </section>
   </main>
-  <div class="grain" aria-hidden="true"></div>
-</body>
-</html>

@@ -16,10 +16,10 @@
 - [x] A fresh clone installs, builds and looks the same as the prototype (its build output is identical)
 - [x] No `node_modules`, build output or private details are in the repository
 
-## Phase 1: Publishing system (FR-09 to FR-18, 20, 29, 30; NFR-01, 05, 08)
+## Phase 1: Publishing system (FR-09 to FR-18, 20, 29, 30; NFR-01, 05, 08) (done, 25 December 2026)
 **Needed before entry**
 - [x] Phase 0 passed
-- [ ] Site address chosen. GitHub Pages would give `welpiskelp.github.io/portfolio/`; a custom domain or another host would give a root address. Until then, I'd keep the base path as one setting
+- [x] Site address chosen: `welpiskelp.github.io/portfolio/`. The `/portfolio/` part is one setting in `vite.config.js`
 
 **Work**
 - Split `main.js` into one module per widget.
@@ -27,21 +27,21 @@
 - Move the three projects and three posts into `content/`. Projects use dates marked as placeholders until Phase 3.
 
 **Exit check**
-- [ ] Adding a test project and a test entry creates their pages and listings with no code change
-- [ ] Missing metadata, a missing image and missing alt text each stop the build and name the file
-- [ ] Drafts appear in development and are absent from the built site
-- [ ] Every page opens directly at its address and is readable with JavaScript off
+- [x] Adding a test project and a test entry creates their pages and listings with no code change
+- [x] Missing metadata, a missing image and missing alt text each stop the build and name the file
+- [x] Drafts appear in development and are absent from the built site
+- [x] Every page opens directly at its address and is readable with JavaScript off
 
 ## Phase 2: Shared shell, Home and Reach Out (FR-01, 02, 19, 21 to 25, 31, 32)
 **Needed before entry**
-- [ ] Phase 1 passed
+- [x] Phase 1 passed
 - [ ] GitHub and LinkedIn addresses, or a decision to leave those links out
 - [ ] Images for the slide viewer (the current three can stay)
 
 **Work**
 - Put the annunciator bar on every page: Home, Projects, Blog, Reach Out.
 - Rebuild Home in the required order. The three-card drawer moves to Projects.
-- Feed the tool index from project metadata, plus one file for tools no project uses yet.
+- Tool index fed from project metadata, plus `content/tools.json` for tools no project uses yet (already done in Phase 1).
 - Build Reach Out, replace the placeholder email address, and remove the credit for a NASA photo no longer used.
 
 **Exit check**

@@ -1,0 +1,2 @@
+// Draw on a canvas at its displayed size and pixel density
+export const surface = cv => { const x = cv.getContext('2d'); return f => { const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio, 2); if (!w) return; if (cv.width !== (w * d | 0) || cv.height !== (h * d | 0)) { cv.width = w * d | 0; cv.height = h * d | 0; } x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); f(x, w, h); }; };

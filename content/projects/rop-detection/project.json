@@ -1,0 +1,19 @@
+{
+  "title": "ROP Detection",
+  "description": "Screens retinal images for retinopathy of prematurity, a major cause of preventable childhood blindness.",
+  "date": "2026-01-01",
+  "datePlaceholder": true,
+  "tools": [
+    "Python",
+    "PyTorch"
+  ],
+  "builtWith": "ResNet-18, transfer learning",
+  "image": "images/schematic.svg",
+  "imageAlt": "Retinal image with vessels spreading from the optic disc and a ridge at their edge",
+  "gallery": [],
+  "fact": {
+    "label": "Result",
+    "text": "86.9% accuracy, 77.2% sensitivity and 87.5% specificity on the test set."
+  },
+  "stamp": "AUC 0.874"
+}

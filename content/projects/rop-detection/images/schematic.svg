@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" stroke="#2b2219" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="Courier Prime, monospace" font-size="14">
+<path data-d pathLength="1" d="M66 156a134 134 0 1 0 268 0a134 134 0 1 0 -268 0"/>
+<path data-d pathLength="1" d="M245 158a17 17 0 1 0 34 0a17 17 0 1 0 -34 0"/>
+<path data-d pathLength="1" d="M254 158a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/>
+<path data-d pathLength="1" d="M157 160a11 11 0 1 0 22 0a11 11 0 1 0 -22 0"/>
+<path data-d pathLength="1" d="M256 143C240 92 190 66 138 78"/>
+<path data-d pathLength="1" d="M250 146C222 116 176 104 122 118"/>
+<path data-d pathLength="1" d="M256 174C240 224 190 246 138 234"/>
+<path data-d pathLength="1" d="M250 170C222 198 176 210 122 196"/>
+<path data-d pathLength="1" d="M268 142C276 104 268 70 240 42"/>
+<path data-d pathLength="1" d="M268 174C276 212 268 244 240 272"/>
+<path data-d pathLength="1" d="M279 154C298 148 312 134 322 114"/>
+<path data-d pathLength="1" d="M279 163C298 168 312 182 322 202"/>
+<path data-d pathLength="1" d="M208 82C196 64 180 54 164 50"/>
+<path data-d pathLength="1" d="M206 119C192 128 174 132 152 134"/>
+<path data-d pathLength="1" d="M208 233C196 250 180 260 164 264"/>
+<path data-d pathLength="1" d="M206 197C192 188 174 186 152 184"/>
+<path data-d pathLength="1" d="M272 92C284 80 292 70 294 58"/>
+<path data-d pathLength="1" d="M272 224C284 234 292 246 294 256"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M126 52C92 92 88 216 122 262"/>
+<path data-d class="o" stroke="#b2531f" stroke-width="3" pathLength="1" d="M118 58C84 96 80 214 114 258"/>
+<path data-d pathLength="1" d="M90 156H44"/>
+<text fill="#2b2219" stroke="none" x="8" y="148" text-anchor="start">ridge</text>
+<path data-d pathLength="1" d="M279 158H350"/>
+<text fill="#2b2219" stroke="none" x="392" y="148" text-anchor="end">disc</text>
+</svg>

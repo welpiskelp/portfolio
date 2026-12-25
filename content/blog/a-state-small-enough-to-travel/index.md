@@ -1,8 +1,8 @@
 ---
 title: A state small enough to travel
-summary: Teaching a table to schedule trains, without the table outgrowing the railway.
+description: Teaching a table to schedule trains, without the table outgrowing the railway.
 topic: Tracktion
-status: Draft
+draft: true
 ---
 Tabular Q-learning is about as simple as reinforcement learning gets. You keep a table. Each row is a situation, each column is something you could do, and each cell is how well that tends to work out.
 

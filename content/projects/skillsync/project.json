@@ -1,0 +1,21 @@
+{
+  "title": "SkillSync",
+  "description": "A full-stack platform that matches people with mentors, and can explain every match.",
+  "date": "2026-01-03",
+  "datePlaceholder": true,
+  "tools": [
+    "Python",
+    "SQL",
+    "Django",
+    "PostgreSQL"
+  ],
+  "builtWith": "Django, PostgreSQL",
+  "image": "images/schematic.svg",
+  "imageAlt": "Mentees matched to mentors, with the best match weighed on four criteria",
+  "gallery": [],
+  "fact": {
+    "label": "Method",
+    "text": "Ranks each pair on skill similarity, complementary skills, experience fit and diversity of skills."
+  },
+  "stamp": "Full stack"
+}

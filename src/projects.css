@@ -1,0 +1,13 @@
+.archive-room{background:var(--olive);color:var(--blk);display:flow-root;min-height:100vh}
+.files,.project{max-width:78rem;margin:0 auto;padding:calc(var(--nav) + 2.6rem) clamp(1rem,4vw,3rem) 4rem}
+.files h1,.project h1{font:700 clamp(2.2rem,6vw,5rem)/1 "Martian Mono Variable",monospace;font-stretch:75%;letter-spacing:-.05em;overflow-wrap:break-word}
+.files h1{margin-bottom:2.4rem}.sheets{display:grid;gap:2rem}
+.sheets .card{position:relative;top:auto;height:auto;padding-top:46px}.sheets .card .body{position:relative;inset:auto;min-height:24rem}
+
+/* A project page is a sheet of card on the desk. Each project's own index.html fills it. */
+.project{margin:calc(var(--nav) + 2rem) auto 3rem;padding:clamp(1.2rem,4vw,3.4rem);background:#e8dcb9;color:var(--ink);box-shadow:0 14px 34px rgba(25,20,12,.4);font:400 1.16rem/1.55 "Courier Prime",monospace;width:min(78rem,100% - 1.4rem);display:grid;gap:2rem}
+.project>*{min-width:0}.project .lead{margin-top:1rem;font-size:1.3rem;max-width:38em}.project h2{font:700 1.5rem/1.2 "Courier Prime",monospace;letter-spacing:-.02em;margin-bottom:.4em}.project p{max-width:42em}
+.main-image svg,.main-image img{display:block;width:100%;max-height:70vh;border:2px solid var(--ink)}
+.tools{list-style:none;display:flex;flex-wrap:wrap;gap:7px}.tools li{background:#d0bd8c;padding:.45rem .8rem;font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1rem}.gallery img{display:block;width:100%;border:2px solid var(--ink)}
+@media (max-width:900px){.sheets .card{padding-top:36px}}

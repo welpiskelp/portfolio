@@ -1,8 +1,8 @@
 ---
 title: Accuracy is the wrong headline
-summary: What 86.9% does and doesn’t tell you about a model that screens babies’ eyes.
+description: What 86.9% does and doesn’t tell you about a model that screens babies’ eyes.
 topic: ROP Detection
-status: Draft
+draft: true
 ---
 My retinopathy of prematurity model scores 86.9% accuracy on its test set. That number sounds good, and it is the least useful one I have.
 

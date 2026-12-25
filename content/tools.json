@@ -1,0 +1,30 @@
+{
+  "Programming": [
+    "Python",
+    "C",
+    "C++",
+    "SQL",
+    "MATLAB"
+  ],
+  "Frameworks and libraries": [
+    "PyTorch",
+    "OpenCV",
+    "NumPy",
+    "Pandas",
+    "Django"
+  ],
+  "Distributed systems": [
+    "Apache Spark",
+    "Hadoop",
+    "Hive",
+    "HPCC",
+    "ECL"
+  ],
+  "Developer tools": [
+    "Git",
+    "Linux",
+    "VS Code",
+    "Docker",
+    "PostgreSQL"
+  ]
+}

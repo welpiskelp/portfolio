@@ -1,7 +1,7 @@
 .room{background:radial-gradient(120% 80% at 70% 20%,#33291f,var(--blk) 70%) fixed}
 .desk{display:grid;grid-template-columns:minmax(17rem,23rem) minmax(0,1fr);gap:clamp(1.4rem,3vw,3rem);max-width:92rem;margin:0 auto;padding:calc(var(--nav) + 2rem) clamp(1rem,3vw,3rem) 3rem}
 .holder{position:sticky;top:calc(var(--nav) + 2rem);align-self:start;display:flex;flex-direction:column;gap:1.1rem}
-.holder h1{font:700 clamp(2.4rem,4vw,3.6rem)/1 "Martian Mono Variable",monospace;font-stretch:75%;letter-spacing:-.05em}
+.holder-t a{text-decoration:none}.holder-t{font:700 clamp(2.4rem,4vw,3.6rem)/1 "Martian Mono Variable",monospace;font-stretch:75%;letter-spacing:-.05em}
 
 /* The sheet of film: each post is a negative, lit from behind when it's in the reader */
 .fiche{background:#0d0a07;padding:22px 10px;display:grid;gap:8px;position:relative}
@@ -23,8 +23,8 @@
 .screen{--pg:#eee3c3;--tx:#2b2219;--ln:#8a7654;--hot:#a34a19;--fill:#dccb9f;position:relative;min-height:calc(100vh - 10rem);overflow:hidden;color:var(--tx);background:radial-gradient(90% 70% at 50% 24%,rgba(255,250,226,.75),transparent),var(--pg);border:10px solid #211b14;border-radius:10px;box-shadow:inset 0 0 70px rgba(80,50,15,.32);transition:background-color .3s,color .3s}
 .neg .screen{--pg:#17110b;--tx:#ead9ae;--ln:#8d7a55;--hot:#eb9a62;--fill:#46351f;background:radial-gradient(90% 70% at 50% 24%,rgba(226,170,90,.13),transparent),var(--pg)}
 #page{max-width:39em;margin:0 auto;padding:clamp(1.6rem,5vw,4.4rem) clamp(1.1rem,4vw,3rem) 4rem;font:400 calc(1.16rem*var(--zoom,1))/1.62 "Courier Prime",monospace;outline:0}
-#page h2{font:700 clamp(2rem,1.2rem + 2.9vw,3.7rem)/1.02 "Courier Prime",monospace;letter-spacing:-.045em;text-wrap:balance;margin-bottom:.45em}
-#page h3{font:700 1.42em/1.2 "Courier Prime",monospace;letter-spacing:-.02em;margin:1.9em 0 .55em}
+#page h1,.log h2{font:700 clamp(2rem,1.2rem + 2.9vw,3.7rem)/1.02 "Courier Prime",monospace;letter-spacing:-.045em;text-wrap:balance;margin-bottom:.45em}
+#page h2,#page h3{font:700 1.42em/1.2 "Courier Prime",monospace;letter-spacing:-.02em;margin:1.9em 0 .55em}
 #page p+p{margin-top:1.05em}#page a{text-decoration-color:var(--hot)}#page strong{color:var(--hot)}
 #page pre{overflow-x:auto;border:2px solid var(--ln);padding:1em;margin:1.4em 0}#page ul,#page ol{padding-left:1.6em;margin:1em 0}#page img{max-width:100%}
 .by{color:var(--hot);margin-bottom:2.2em}
@@ -33,9 +33,10 @@
 .fig label{display:block;margin-top:.8rem}.fig output{font-weight:700}.fig figcaption{margin-top:.9rem;font-size:.92em}
 .fig input[type=range]{background:repeating-linear-gradient(90deg,var(--ln) 0 1px,transparent 0 5%) 0 100%/100% 9px no-repeat,linear-gradient(var(--tx) 0 0) 50%/100% 4px no-repeat}
 .photo{margin:2em 0}.photo img{display:block;width:100%;height:auto}.photo figcaption{margin-top:.6em;font-size:.88em;line-height:1.45}
-.photo.right{float:right;width:42%;margin:.3em 0 1em 1.6em}.photo.left{float:left;width:42%;margin:.3em 1.6em 1em 0}#page h3,.fig,.next{clear:both}
+.photo.right{float:right;width:42%;margin:.3em 0 1em 1.6em}.photo.left{float:left;width:42%;margin:.3em 1.6em 1em 0}#page h2,.fig,.next{clear:both}
 .missing{border:2px dashed var(--hot);padding:.8em 1em}
 .next{margin-top:3.4em;border-top:2px solid var(--tx);padding-top:1.1em}
+.log{list-style:none;padding:0!important;display:grid;gap:2.6em}.log li+li{border-top:2px solid var(--tx);padding-top:2.2em}#page .log h2{font-size:clamp(1.6rem,1.1rem + 1.8vw,2.6rem);line-height:1.05;margin:0 0 .4em}.log .by{margin:.6em 0 0}.log img{display:block;width:100%;margin-bottom:1em}
 
 @media (max-width:900px){
   .desk{grid-template-columns:minmax(0,1fr);padding:calc(var(--nav) + 1.2rem) .7rem 2rem}.holder{position:static}

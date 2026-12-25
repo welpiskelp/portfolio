@@ -1,0 +1,169 @@
+// Turns checked content into complete HTML pages. Everything here is readable without JavaScript.
+import fs from 'node:fs';
+import path from 'node:path';
+import { Marked } from 'marked';
+import { ContentError } from './content.js';
+import { INTERESTS } from '../src/data/interests.js';
+import { PHASES } from '../src/data/flight.js';
+import { figures } from '../src/figures.js';
+
+export const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+export const day = s => { const [y, m, d] = s.slice(0, 10).split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+/* Shown in the entry's own time zone, never the reader's or the build computer's */
+export const moment = s => { const z = s.match(/(Z|[+-]\d\d:\d\d)$/)[0]; return `${day(s)}, ${s.slice(11, 16)} UTC${z === 'Z' ? '' : z}`; };
+
+export function createRenderer({ root, base, content }) {
+  const { projects, entries, tools } = content, url = p => base + p;
+  const rel = f => path.relative(root, f).split(path.sep).join('/');
+  const template = name => fs.readFileSync(path.join(root, 'src/pages', name), 'utf8');
+  const fill = (html, file, values) => html.replace(/\{\{([\w-]+)\}\}/g, (all, k) => { if (!(k in values)) throw new ContentError([`${rel(file)}: unknown placeholder ${all}. Use one of ${Object.keys(values).map(v => `{{${v}}}`).join(', ')}`]); return values[k]; });
+
+  /* Content is written with addresses relative to its own folder. Point them at the real files so Vite can bundle them. */
+  function localise(html, dir, file) {
+    const problems = [], find = (src, what) => {
+      const [name] = src.split(/[?#]/); let f; try { f = path.resolve(dir, decodeURI(name)); } catch { f = path.resolve(dir, name); }
+      if (!fs.existsSync(f)) { problems.push(`${rel(file)}: ${what} not found: ${name}`); return src; }
+      return '/' + encodeURI(rel(f)) + src.slice(name.length);
+    };
+    const outside = s => /^([a-z][a-z\d+.-]*:|\/|#|%BASE_URL%)/i.test(s) || !s;
+    const out = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<([a-z][\w-]*)\b(?:"[^"]*"|'[^']*'|[^'">])*>/gi, (tag, name) => {
+      const n = name.toLowerCase();
+      if (n === 'img' && !/\salt\s*=/i.test(tag)) problems.push(`${rel(file)}: an image has no alternative text: ${tag.match(/\ssrc\s*=\s*["']?([^"'\s>]*)/i)?.[1] ?? tag}`);
+      return tag.replace(/(\s(src|href|poster)\s*=\s*)(["'])(.*?)\3/gi, (all, pre, attr, q, v) => {
+        if (n === 'a') {
+          if (v.startsWith('/') && !v.startsWith('//')) return pre + q + base + v.slice(1) + q;
+          if (!outside(v)) problems.push(`${rel(file)}: write links to other pages from the top of the site, like /blog/name/, not "${v}"`);
+          return all;
+        }
+        return outside(v) ? all : pre + q + find(v, n === 'img' ? 'image' : 'file') + q;
+      });
+    }).replace(/url\((["']?)([^"')]+)\1\)/g, (all, q, v) => outside(v) ? all : `url(${q}${find(v, 'image')}${q})`);
+    if (problems.length) throw new ContentError(problems);
+    return out;
+  }
+  const asset = (item, src) => '/' + encodeURI(rel(path.join(item.dir, src)));
+  /* SVGs go into the page itself, so their lines can be drawn */
+  const picture = (item, src, alt) => {
+    if (!/\.svg$/i.test(src)) return `<img src="${esc(asset(item, src))}" alt="${esc(alt)}">`;
+    const svg = fs.readFileSync(path.join(item.dir, src), 'utf8').replace(/^\uFEFF?\s*(<\?xml[\s\S]*?\?>)?\s*(<!DOCTYPE[^>]*>)?/i, '');
+    return svg.replace(/<svg\b/, `<svg ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}`).trim();
+  };
+
+  /* ---------- Shared frame ---------- */
+  function shell({ title, description, script, body, main, here, skip }) {
+    const home = here === 'home', at = id => home ? `#${id}` : url(`#${id}`);
+    const nav = [['Power', home ? '#init' : url('')], ['Archive', home ? '#archive' : url('projects/'), 'projects'], ['Laboratory', at('lab')], ['Transmitter', at('transmission')], ['Notes', url('blog/'), 'blog']];
+    return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  <meta name="theme-color" content="#1a1511" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4d8b6'/%3E%3Crect x='4' y='5' width='24' height='20' rx='5' fill='%231d2116'/%3E%3Cpath d='M7 16h5l2-6 4 11 2-5h5' stroke='%23cbd68f' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  <script>/* Without this class the page shows its plain, finished state. It is taken away again if the scripts don't start. */
+  document.documentElement.classList.add('js'); setTimeout(function () { if (!window.labReady) document.documentElement.classList.remove('js'); }, 5000);</script>
+  <script type="module" src="/src/${script}.js"></script>
+</head>
+<body${body ? ` class="${body}"` : ''}>
+  <a class="skip" href="#${skip[0]}">${skip[1]}</a>
+  <nav class="annun" aria-label="Facility systems">${nav.map(([t, h, k]) => `<a${home ? (k === 'blog' ? ' class="room-link"' : '') : k === here ? '' : ' class="lit"'} href="${h}"${k && k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+
+${main}
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>
+`;
+  }
+
+  /* ---------- Projects ---------- */
+  const card = (p, i, n) => `<article class="card" style="--i:${i % 3};--s:${(i * 2 / Math.max(2, n - 1)).toFixed(3)};--c:${i % 2 ? '#dccb9f' : '#e8dcb9'}"><div class="tab" aria-hidden="true">${esc(p.title)}</div><div class="body"><div class="txt"><h3><a href="${url(`projects/${p.slug}/`)}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p><dl>${p.fact ? `<div><dt>${esc(p.fact.label)}</dt><dd>${esc(p.fact.text)}</dd></div>` : ''}<div><dt>Built with</dt><dd>${esc(p.builtWith ?? p.tools.join(', '))}</dd></div></dl></div>${picture(p, p.image, p.imageAlt)}${p.stamp ? `<span class="stamp">${esc(p.stamp)}</span>` : ''}</div></article>`;
+  const cards = () => projects.map((p, i) => card(p, i, projects.length)).join('\n');
+
+  function projectList() {
+    return shell({ title: 'Research archive. Research Facility 001', description: 'Every experiment in Aarush’s research archive.', script: 'projects', body: 'archive-room', here: 'projects', skip: ['files', 'Skip to the projects'],
+      main: `  <main class="files" id="files">
+    <h1>Research archive</h1>
+    ${projects.length ? `<div class="sheets">${cards()}</div>` : '<p>No experiments on file yet.</p>'}
+  </main>` });
+  }
+  function project(p) {
+    const file = p.page, html = localise(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''), p.dir, file);
+    const body = fill(html, file, {
+      title: esc(p.title), description: esc(p.description),
+      date: p.datePlaceholder ? 'To be confirmed' : `<time datetime="${p.date}">${day(p.date)}</time>`,
+      tools: `<ul class="tools">${p.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`,
+      image: `<div class="main-image">${picture(p, p.image, p.imageAlt)}</div>`,
+      gallery: p.gallery.length ? `<div class="gallery">${p.gallery.map(g => `<figure><img src="${esc(asset(p, g.src))}" alt="${esc(g.alt)}" loading="lazy">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : '',
+    });
+    return shell({ title: `${p.title}. Research Facility 001`, description: p.description, script: 'projects', body: 'archive-room', here: 'projects', skip: ['project', 'Skip to the project'], main: `  <main class="project" id="project">\n${body.trim()}\n  </main>` });
+  }
+
+  /* ---------- Blog ---------- */
+  const info = e => [e.draft ? 'Draft' : '', e.date ? moment(e.date) : '', `${e.mins} min read`].filter(Boolean).join(', ');
+  const link = e => url(`blog/${e.slug}/`);
+  const desk = (current, article) => `  <main class="desk">
+    <aside class="holder">
+      ${current ? `<p class="holder-t"><a href="${url('blog/')}">Lab notes</a></p>` : '<h1 class="holder-t">Lab notes</h1>'}
+      <p>${entries.length ? 'Kept on film. Pick a frame to put it under the lamp.' : 'Kept on film. The first frame is still being developed.'}</p>
+      ${entries.length ? `<nav class="fiche" aria-label="Notes">${entries.map(e => `<a href="${link(e)}"${e === current ? ' aria-current="page"' : ''}><b>${esc(e.title)}</b>${e.topic ? `${esc(e.topic)}<br>` : ''}${esc(info(e))}</a>`).join('')}</nav>` : ''}
+      <div class="knobs js-only">
+        <button type="button" id="lens"><i class="lens-d" aria-hidden="true"></i><span>Lens<small></small></span></button>
+        <button type="button" id="lamp" aria-pressed="false"><i class="lamp-d" aria-hidden="true"></i><span>Negative<small></small></span></button>
+      </div>
+    </aside>
+    <div class="reader"><div class="screen"><article id="page" tabindex="-1">${article}</article></div></div>
+  </main>`;
+
+  function blogList() {
+    const list = entries.map(e => `<li>${e.thumbnail ? `<img src="${esc(asset(e, e.thumbnail))}" alt="${esc(e.thumbnailAlt)}" loading="lazy">` : ''}<h2><a href="${link(e)}">${esc(e.title)}</a></h2><p>${esc(e.description)}</p><p class="by">${e.topic ? `${esc(e.topic)}. ` : ''}${esc(info(e))}</p></li>`).join('\n');
+    return shell({ title: 'Lab notes. Research Facility 001', description: 'Notes by Aarush on models, trains, rockets and what went wrong along the way.', script: 'blog', body: 'room', here: 'blog', skip: ['page', 'Skip to the notes'], main: desk(null, entries.length ? `<ol class="log">${list}</ol>` : '<p>Nothing published yet. The first entry is on its way.</p>') });
+  }
+
+  /* Images: ![description](images/file.jpg "Caption") on its own line. Add #right or #left after the file name to wrap text around it. */
+  function markdown(e) {
+    const problems = [], md = new Marked({ renderer: {
+      image({ href, title, text }) {
+        if (!text.trim()) problems.push(`${rel(e.file)}: an image has no alternative text: ${href}`);
+        const [src, side] = href.split('#');
+        return `<img src="${esc(src)}" alt="${esc(text)}" decoding="async"${side ? ` data-side="${esc(side)}"` : ''}${title ? ` data-caption="${esc(title)}"` : ''}>`;
+      } } });
+    let html = md.parse(e.body);
+    html = html.replace(/<p>(<img [^>]*>)<\/p>/g, (_, t) => {
+      const side = t.match(/ data-side="(left|right)"/)?.[1], cap = t.match(/ data-caption="([^"]*)"/)?.[1];
+      return `<figure class="photo${side ? ` ${side}` : ''}">${t}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+    }).replace(/ data-(side|caption)="[^"]*"/g, '').replace(/<p>\[figure:([\w-]+)\]<\/p>/g, (_, n) => {
+      if (!Object.hasOwn(figures, n)) problems.push(`${rel(e.file)}: there is no figure called "${n}" in src/figures.js`);
+      return `<figure class="fig" data-fig="${n}"><p>This figure is interactive and needs JavaScript.</p></figure>`;
+    });
+    if (problems.length) throw new ContentError(problems);
+    return localise(html, e.dir, e.file);
+  }
+  function entry(e) {
+    const next = entries[(entries.indexOf(e) + 1) % entries.length];
+    return shell({ title: `${e.title}. Lab notes`, description: e.description, script: 'blog', body: 'room', here: 'blog', skip: ['page', 'Skip to the note'],
+      main: desk(e, `<h1>${esc(e.title)}</h1><p class="by">${e.topic ? `${esc(e.topic)}. ` : ''}${esc(info(e))}</p>\n${markdown(e)}${next !== e ? `<p class="next">Next frame: <a href="${link(next)}">${esc(next.title)}</a></p>` : ''}`) });
+  }
+
+  /* ---------- Home ---------- */
+  function home() {
+    const n = projects.length, no = i => String(i).padStart(3, '0');
+    const main = fill(template('home.html'), path.join(root, 'src/pages/home.html'), {
+      cards: cards(), projects: url('projects/'), blog: url('blog/'),
+      'drawer-label': n > 1 ? `Experiments <br>001 to ${no(n)}` : 'Experiments',
+      interests: `<ul class="no-js">${INTERESTS.map(i => `<li>${esc(i[1])}</li>`).join('')}</ul>`,
+      phases: `<dl class="no-js">${PHASES.map(([name, who, text]) => `<div><dt>${name}, ${esc(who)}</dt><dd>${text}</dd></div>`).join('')}</dl>`,
+      tools: `<dl class="no-js">${tools.map(g => `<div><dt>${esc(g.name)}</dt><dd>${esc(g.tools.join(', '))}</dd></div>`).join('')}</dl>`,
+    });
+    return shell({ title: 'Research Facility 001. Aarush', description: 'Aarush’s portfolio as a dormant research facility. Scroll to bring it back online.', script: 'home', here: 'home', skip: ['transmission', 'Skip to contact'], main });
+  }
+
+  /* Page file -> function that writes it */
+  return new Map([
+    ['index.html', home], ['projects/index.html', projectList], ['blog/index.html', blogList],
+    ...projects.map(p => [`projects/${p.slug}/index.html`, () => project(p)]),
+    ...entries.map(e => [`blog/${e.slug}/index.html`, () => entry(e)]),
+  ]);
+}

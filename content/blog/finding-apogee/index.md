@@ -1,8 +1,8 @@
 ---
 title: Finding the top of a flight
-summary: A rocket has to know when it stops climbing. Its sensors would rather argue.
+description: A rocket has to know when it stops climbing. Its sensors would rather argue.
 topic: Avionics
-status: Draft
+draft: true
 ---
 ![Sketch of a rocket hanging under an open parachute](images/parachute.svg#right "The part that has to happen on time.")
 

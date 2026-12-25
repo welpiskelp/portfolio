@@ -1,0 +1,98 @@
+# Portfolio website: phase-by-phase plan
+
+**Repository:** https://github.com/welpiskelp/portfolio.git (reachable, and empty as of 25 December 2026)
+
+**Approach:** keep the `retro-science-lab` prototype (Vite, GSAP, marked) and add a small build plugin that turns `content/` into real HTML pages. A phase starts only when its entry list is met, and ends only when every exit check passes.
+
+## Phase 0: Repository and baseline
+**Needed before entry**
+- [ ] Your go-ahead to push to the repository, and GitHub sign-in working on this computer
+- [ ] Public or private? In a public repository, anyone can read draft posts in the source, even though the site hides them
+
+**Work**
+- Move the prototype to the repository root, with `requirements.md` and `plan.md`. Commit it unchanged, then push.
+
+**Exit check**
+- [ ] A fresh clone installs, builds and looks the same as the prototype
+- [ ] No `node_modules`, build output or private details are in the repository
+
+## Phase 1: Publishing system (FR-09 to FR-18, 20, 29, 30; NFR-01, 05, 08)
+**Needed before entry**
+- [ ] Phase 0 passed
+- [ ] Site address chosen. GitHub Pages would give `welpiskelp.github.io/portfolio/`; a custom domain or another host would give a root address. Until then, I'd keep the base path as one setting
+
+**Work**
+- Split `main.js` into one module per widget.
+- Build the plugin: discover content, check metadata, images and alt text, and generate each page as readable HTML.
+- Move the three projects and three posts into `content/`. Projects use dates marked as placeholders until Phase 3.
+
+**Exit check**
+- [ ] Adding a test project and a test entry creates their pages and listings with no code change
+- [ ] Missing metadata, a missing image and missing alt text each stop the build and name the file
+- [ ] Drafts appear in development and are absent from the built site
+- [ ] Every page opens directly at its address and is readable with JavaScript off
+
+## Phase 2: Shared shell, Home and Reach Out (FR-01, 02, 19, 21 to 25, 31, 32)
+**Needed before entry**
+- [ ] Phase 1 passed
+- [ ] GitHub and LinkedIn addresses, or a decision to leave those links out
+- [ ] Images for the slide viewer (the current three can stay)
+
+**Work**
+- Put the annunciator bar on every page: Home, Projects, Blog, Reach Out.
+- Rebuild Home in the required order. The three-card drawer moves to Projects.
+- Feed the tool index from project metadata, plus one file for tools no project uses yet.
+- Build Reach Out, replace the placeholder email address, and remove the credit for a NASA photo no longer used.
+
+**Exit check**
+- [ ] The current page is lit in the bar on every page
+- [ ] Changing a date changes Latest Project and Latest Blog, and Home still works with no published entries
+- [ ] All four lab widgets match the prototype by mouse, touch and keyboard
+- [ ] Transmit opens an email to the approved address, and no phone number appears in the built site
+
+## Phase 3: Projects (FR-03, 04, 15, 16)
+**Needed before entry**
+- [ ] Phase 2 passed
+- [ ] For Tracktion, SkillSync and ROP Detection: real date, confirmed tools and results, one main image, and gallery images you may publish
+
+**Work**
+- Build the archive listing and three custom project pages, each with its own layout and gallery.
+
+**Exit check**
+- [ ] Every project shows its description, tools, main image and gallery
+- [ ] Listing cards come only from `project.json`, with no placeholder dates left
+- [ ] Custom pages keep the shared bar, fonts and colours
+
+## Phase 4: Blog and Mars log (FR-05 to 08, 10, 26 to 28; NFR-06)
+**Needed before entry**
+- [ ] Phase 2 passed (this phase can run before Phase 3)
+- [ ] At least one entry you approve for publication, with its date and time. All three posts are drafts, so without one the live blog is empty and Sol 1 is undefined
+- [ ] A thumbnail for each published entry
+
+**Work**
+- Write the Martian date module, tests first.
+- Build the listing with "Log entry: Sol n" headings, and open entries in the microfilm reader with images and figures.
+- Add the scroll-linked landing rocket.
+
+**Exit check**
+- [ ] 6 January 2000, 00:00 UTC gives MSD 44796.0 and Ls 277.2° to one decimal place, in MY 24 (the exact MSD is 44795.9998, so the test must round, not floor)
+- [ ] Adding a later entry leaves earlier Sol numbers unchanged
+- [ ] Entries are newest first, and text size, light and dark, and reading progress all work
+- [ ] The rocket lands at the end of the list, climbs on scroll up, never covers text, and starts landed with reduced motion
+
+## Phase 5: Quality and launch (NFR-02 to 10)
+**Needed before entry**
+- [ ] Phases 3 and 4 passed
+- [ ] Hosting account ready, and domain details if you use one
+- [ ] An Apple device or testing service for Safari
+- [ ] Your time to confirm every fact, result and date
+
+**Work**
+- Test, fix, set up automatic deployment from the repository, and write a short guide to adding content.
+
+**Exit check**
+- [ ] Works in Chrome, Edge, Firefox and Safari, at phone, tablet and desktop sizes
+- [ ] Meets WCAG 2.2 AA contrast, with visible focus and full keyboard use
+- [ ] Scrolling holds about 60 frames per second on a mid-range laptop
+- [ ] Simulated content is labelled, and you have approved all facts
+- [ ] The live site opens at its final address, and a pushed content change appears on it automatically

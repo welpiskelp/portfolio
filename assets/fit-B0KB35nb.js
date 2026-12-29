@@ -1,0 +1,1 @@
+import{a as e,t}from"./dom-e21GRoJD.js";function n(n){if(e)return;let r=()=>n.forEach(e=>{let n=t(`.body`,e),r=t(`.txt`,e);n.style.fontSize=``;for(let e=parseFloat(getComputedStyle(n).fontSize);r.scrollHeight>r.clientHeight+1&&e>12.5;)e=Math.max(12.5,e-.5),n.style.fontSize=`${e}px`});r(),addEventListener(`resize`,r),document.fonts.ready.then(r)}export{n as t};

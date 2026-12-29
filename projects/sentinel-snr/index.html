@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BCMT: Ship-Preserving Satellite Denoising. Ground Station</title>
+  <meta name="description" content="Cleans noisy Sentinel-2 satellite images so that small ships can still be detected." />
+  <meta name="theme-color" content="#1a1511" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4d8b6'/%3E%3Crect x='4' y='5' width='24' height='20' rx='5' fill='%231d2116'/%3E%3Cpath d='M7 16h5l2-6 4 11 2-5h5' stroke='%23cbd68f' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  <script>/* Without this class the page shows its plain, finished state. It is taken away again if the scripts don't start. */
+  document.documentElement.classList.add('js');
+  (function () { var on; try { on = localStorage.getItem('lab-motion') === 'on'; } catch (e) {} if (!on && matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('still'); })();
+  setTimeout(function () { if (!window.labReady) document.documentElement.classList.remove('js'); }, 5000);</script>
+  <script type="module" crossorigin src="/portfolio/assets/projects-sentinel-snr-CpjmlFIc.js"></script>
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/dom-e21GRoJD.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/shared-DJfSSIxi.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/projects-C3q5D6xv.js">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/shared-CtsxzOGV.css">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/projects-DaiecXNj.css">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/projects-sentinel-snr-CRL3EpM5.css">
+</head>
+<body class="archive-room">
+  <a class="skip" href="#project">Skip to the project</a>
+  <nav class="annun" aria-label="Main"><a href="/portfolio/">Home</a><a href="/portfolio/projects/" aria-current="page">Projects</a><a href="/portfolio/blog/">Blog</a><a href="/portfolio/reach-out/">Reach Out</a></nav>
+
+  <main class="project p-sentinel-snr" id="project">
+<div class="bc-head">
+  <header><h1><span>BCMT:</span> Ship-Preserving Satellite Denoising</h1><p class="lead">Cleans noisy Sentinel-2 satellite images so that small ships can still be detected.</p>
+    <p class="bc-result">It finds <b>40%</b> of ships in noisy images, against 25% for the best competing denoiser and 53% on clean images.</p>
+    <p class="bc-cond">Measured at 10 dB noise, with 1 false alarm per km² of water.</p></header>
+  <div class="main-image"><img src="/portfolio/assets/cover-EoM0a6G5.jpg" alt="Satellite view of Brest harbour, noisy on the left and restored by BCMT on the right"></div>
+</div>
+<section><h2>The problem</h2><p>In a Sentinel-2 image one pixel covers 10 m, so many ships are only a few pixels long. Sensor noise can hide them, and a denoiser that smooths too much can erase them. Standard image-quality scores barely notice, because ships are a tiny part of the picture. This project therefore judges denoisers by how many ships a detector can still find.</p></section>
+<section class="bc-bench">
+  <div class="bc-view js-only" role="img"><div class="bc-pic bc-under"></div><div class="bc-pic bc-over"></div><i></i><span class="bc-l"></span><span class="bc-r">BCMT</span></div>
+  <div class="bc-ctl p-ctl js-only">
+    <h2>Compare the images</h2><p>Ships at Brest harbour, with 10 dB noise. Drag across the picture or use the slider.</p>
+    <div><h3 id="bc-p">Picture</h3><div role="group" aria-labelledby="bc-p" class="bc-what"></div></div>
+    <div><h3 id="bc-w">Compare BCMT with</h3><div role="group" aria-labelledby="bc-w" class="bc-with"></div></div>
+    <label>Divider<input type="range" min="0" max="100" value="50"></label>
+    <p class="bc-say" aria-live="polite"></p>
+    <ul class="bc-key"><li style="--k:#25d9a4">Ship found</li><li style="--k:#ff5aa5">Ship missed</li><li style="--k:#ffc02e">False alarm</li></ul>
+  </div>
+  <div class="no-js"><h2>Compare the images</h2><p>Moored ships at Brest, with 10 dB noise.</p><img src="/portfolio/assets/restoration-oHOgQ9IX.png" loading="lazy" alt="Close-up of moored ships in three versions: noisy, restored by BCMT, and clean">
+    <p>Detections in the same area. Green is a ship found, pink a ship missed, yellow a false alarm.</p><img src="/portfolio/assets/detection-CSi0RML4.png" loading="lazy" alt="Ship detections on noisy, restored and clean images of Brest harbour, marked with coloured rings"></div>
+</section>
+<section class="bc-model"><h2>The model</h2><p>BCMT stands for Blind Censoring-aware Multispectral Transformer.</p>
+  <dl><div><dt>Blind</dt><dd>It estimates the noise in each band from the image alone.</dd></div><div><dt>Censoring-aware</dt><dd>It is told which pixels were clipped at the sensor’s limits, which is common over dark water.</dd></div><div><dt>Multispectral</dt><dd>It restores all 12 bands together, so each band can help the others.</dd></div></dl>
+  <div class="bc-scroll" tabindex="0" role="region" aria-label="Network diagram"><img src="/portfolio/assets/architecture-Azg3MjrV.png" loading="lazy" width="2165" height="604" alt="Diagram of the BCMT network, from 12 noisy bands through noise estimation and transformer blocks to 12 restored bands"></div>
+  <p>It processes a full 12-band scene (938 × 1783 px) in 2.0 s on a T4 GPU. HSDT, another multispectral transformer, takes 14.7 s.</p>
+</section>
+<section><h2>Results</h2><p>The models were tested on the 16 scenes of the S2-SHIPS dataset, each scene handled by a model that had not seen it in training. The table shows the share of ships found at 1 false alarm per km² of water, averaged over scenes and three noise patterns.</p>
+  <table class="bc-table"><thead><tr><th scope="col">Image given to the detector</th><th scope="col">10 dB noise</th><th scope="col">6 dB noise (harder)</th></tr></thead><tbody>
+    <tr class="clean"><th scope="row">Clean original</th><td style="--v:53">53%</td><td style="--v:53">53%</td></tr>
+    <tr class="us"><th scope="row">BCMT</th><td style="--v:40">40%</td><td style="--v:33">33%</td></tr>
+    <tr><th scope="row">FastHyDe</th><td style="--v:25">25%</td><td style="--v:12">12%</td></tr>
+    <tr><th scope="row">HSDT</th><td style="--v:24">24%</td><td style="--v:17">17%</td></tr>
+    <tr><th scope="row">Restormer (same compute)</th><td style="--v:24">24%</td><td style="--v:15">15%</td></tr>
+    <tr><th scope="row">GAT+BM3D</th><td style="--v:21">21%</td><td style="--v:10">10%</td></tr>
+    <tr><th scope="row">DnCNN</th><td style="--v:13">13%</td><td style="--v:4">4%</td></tr>
+    <tr><th scope="row">Noisy, no denoising</th><td style="--v:3">3%</td><td style="--v:2">2%</td></tr>
+  </tbody></table>
+</section>
+<section class="bc-app"><div><h2>The demo app</h2><p>The Streamlit app runs offline. It adds noise to a scene, denoises it, compares BCMT with GAT+BM3D and DnCNN, and marks the ships found.</p></div><img src="/portfolio/assets/gui-OVIQZAGw.png" loading="lazy" width="2400" height="1500" alt="Demo app with a noisy and restored satellite image side by side, scene and noise controls, and quality scores"></section>
+<section><h2>Limits</h2><ul class="bc-limits"><li>The noise is simulated on real scenes, so results on real sensor noise may differ.</li><li>The test set is small: 16 scenes.</li><li>On a second dataset from Finnish waters, BCMT still led on detection, but recall was much lower for every method (6% for BCMT and 28% on clean images at 10 dB), and HSDT had lower pixel error around ships in most tests.</li></ul></section>
+<section class="bc-facts"><div><h2>Built with</h2><ul class="tools"><li>Python</li><li>PyTorch</li><li>Streamlit</li></ul><p>Custom 12-band transformer (0.27M parameters), blind noise estimation, U-Net ship detector</p></div><div><h2>Date</h2><p>To be confirmed</p></div></section>
+<section><h2>Gallery</h2><div class="gallery"><figure><img src="/portfolio/assets/gui-OVIQZAGw.png" alt="Demo app with a noisy and restored satellite image side by side, scene and noise controls, and quality scores" loading="lazy"><figcaption>The demo app: pick a scene, add noise, denoise it, compare methods and detect ships.</figcaption></figure><figure><img src="/portfolio/assets/architecture-Azg3MjrV.png" alt="Diagram of the BCMT network, from 12 noisy bands through noise estimation and transformer blocks to 12 restored bands" loading="lazy"><figcaption>BCMT estimates the noise itself, flags clipped pixels and restores all 12 bands together.</figcaption></figure><figure><img src="/portfolio/assets/restoration-oHOgQ9IX.png" alt="Close-up of moored ships in three versions: noisy, restored by BCMT, and clean" loading="lazy"><figcaption>Moored ships at Brest: noisy input, BCMT output and the clean original.</figcaption></figure><figure><img src="/portfolio/assets/detection-CSi0RML4.png" alt="Ship detections on noisy, restored and clean images of Brest harbour, marked with coloured rings" loading="lazy"><figcaption>One example at 10 dB. Green: ship found. Pink: ship missed. Yellow: false alarm.</figcaption></figure><figure><img src="/portfolio/assets/results-Ccb6_ZDb.png" alt="Line charts of ship recall against false alarms at 10 and 6 dB, with BCMT above the other denoisers and below the clean image" loading="lazy"><figcaption>Ships found at each false-alarm limit, averaged over 16 scenes.</figcaption></figure></div></section>
+<p class="bc-credit">Imagery: Copernicus Sentinel-2, from the S2-SHIPS dataset (Ciocarlan and Stoian, <cite>Remote Sensing</cite>, 2021).</p>
+<nav class="more" aria-label="More projects"><a href="/portfolio/projects/">All projects</a><a href="/portfolio/projects/kelp-finance/">Next: Kelpfinance</a></nav>
+  </main>
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>

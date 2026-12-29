@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tracktion. Ground Station</title>
+  <meta name="description" content="Uses Q-learning to schedule trains through a diamond crossing, where two railway lines meet and only one train fits at a time." />
+  <meta name="theme-color" content="#1a1511" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4d8b6'/%3E%3Crect x='4' y='5' width='24' height='20' rx='5' fill='%231d2116'/%3E%3Cpath d='M7 16h5l2-6 4 11 2-5h5' stroke='%23cbd68f' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  <script>/* Without this class the page shows its plain, finished state. It is taken away again if the scripts don't start. */
+  document.documentElement.classList.add('js');
+  (function () { var on; try { on = localStorage.getItem('lab-motion') === 'on'; } catch (e) {} if (!on && matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('still'); })();
+  setTimeout(function () { if (!window.labReady) document.documentElement.classList.remove('js'); }, 5000);</script>
+  <script type="module" crossorigin src="/portfolio/assets/projects-tracktion-r4XjuqDd.js"></script>
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/dom-e21GRoJD.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/shared-DJfSSIxi.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/projects-C3q5D6xv.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/assets/gsap-B-kaMygS.js">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/shared-CtsxzOGV.css">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/projects-DaiecXNj.css">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/projects-tracktion-MEu0wShm.css">
+</head>
+<body class="archive-room">
+  <a class="skip" href="#project">Skip to the project</a>
+  <nav class="annun" aria-label="Main"><a href="/portfolio/">Home</a><a href="/portfolio/projects/" aria-current="page">Projects</a><a href="/portfolio/blog/">Blog</a><a href="/portfolio/reach-out/">Reach Out</a></nav>
+
+  <main class="project p-tracktion" id="project">
+<div class="tk-head">
+  <header><h1>Tracktion</h1><p class="lead">Uses Q-learning to schedule trains through a diamond crossing, where two railway lines meet and only one train fits at a time.</p>
+    <p class="tk-result">Over 2,000 training episodes, the average priority-weighted delay fell by about a third.</p></header>
+  <div><div class="main-image"><img src="/portfolio/assets/cover-DZHDUnqP.png" alt="Railway map of the Nagpur diamond crossing, with two lines drawn in orange and black crossing each other"></div><p class="tk-credit">The Nagpur diamond crossing. Map: OpenRailwayMap, © OpenStreetMap contributors.</p></div>
+</div>
+<section><h2>The problem</h2><p>At a diamond crossing, one railway line cuts straight across another. Every train on both lines needs the same small piece of track, so one late train can hold up the rest, and a bad order can leave trains blocking each other for good. Tracktion models the crossing at Nagpur, India, and learns when each train should move and when it should wait.</p></section>
+<section class="tk-panel">
+  <h2>Six trains, one crossing</h2>
+  <p>This is a schedule the system produced.<span class="js-only"> Press play or drag the slider to watch the 10 km either side of the crossing.</span></p>
+  <div class="tk-line js-only"><svg viewBox="0 0 700 420" role="img" aria-label="Diagram of two railway lines crossing, with the trains near the crossing at the chosen time"></svg></div>
+  <div class="tk-desk p-ctl js-only"><button type="button" class="tk-play">Play</button><label>Time<input type="range" min="0" max="200" value="30"></label><p class="tk-say"></p></div>
+  <div class="tk-scroll" tabindex="0" role="region" aria-label="When each train reaches the crossing"><table>
+    <thead><tr><th scope="col">Train</th><th scope="col">Line</th><th scope="col">Reaches the crossing</th><th scope="col">Waiting</th></tr></thead>
+    <tbody>
+      <tr data-train="1"><th scope="row">Train 1</th><td>North-south</td><td>30 min</td><td>15 min</td></tr>
+      <tr data-train="4"><th scope="row">Train 4</th><td>North-south</td><td>45 min</td><td>None</td></tr>
+      <tr data-train="2"><th scope="row">Train 2</th><td>East-west</td><td>65 min</td><td>25 min</td></tr>
+      <tr data-train="3"><th scope="row">Train 3</th><td>East-west</td><td>85 min</td><td>26 min</td></tr>
+      <tr data-train="5"><th scope="row">Train 5</th><td>North-south</td><td>120 min</td><td>None</td></tr>
+      <tr data-train="6"><th scope="row">Train 6</th><td>East-west</td><td>165 min</td><td>40 min</td></tr>
+    </tbody></table></div>
+  <p class="note">Times are read from the schedule charts in the gallery, so they are approximate. East-west includes the branch line. The diagram is not to scale.</p>
+</section>
+<section><h2>How it works</h2>
+  <dl class="tk-how">
+    <div><dt>Each train looks around</dt><dd>It sees its own section of track, two behind and five ahead. Each is rated 0, 1 or 2 for how full it is. This view stays the same size however large the network is.</dd></div>
+    <div><dt>It moves or waits</dt><dd>A table holds a value for each choice in each situation. Simple rules set the starting values, so training doesn’t begin from nothing.</dd></div>
+    <div><dt>It learns from whole runs</dt><dd>A run succeeds if every train arrives and the delay is within 25% of the best so far. Choices that keep appearing in successful runs gain value.</dd></div>
+    <div><dt>The tightest spot goes first</dt><dd>When several trains are due to act at the same moment, the one on the fullest section goes first, so it can clear the way. Train priority breaks ties.</dd></div>
+  </dl>
+</section>
+<section class="tk-pair"><div><h2>Measuring a schedule</h2><p>Each schedule gets one score, J. Lower is better.</p><p class="tk-eq"><b>J</b> = sum of (each train’s delay ÷ its priority number) ÷ total departures</p><p>Priority 1 is the most important, so delaying an important train costs more.</p></div><img src="/portfolio/assets/network-CEscqtoY.png" loading="lazy" width="1040" height="1040" alt="Graph of two railway lines meeting at a red diamond, with groups of parallel tracks along each line"></section>
+<section><h2>Results</h2>
+  <div class="tk-pair wide"><div><h3>At the crossing</h3><p>The 50-episode average of J fell from about 8.2 to 5.5 over 2,000 episodes. The best schedule scored about 5.1.</p></div><img src="/portfolio/assets/learning-BzfR80oj.jpg" loading="lazy" width="1280" height="728" alt="Chart of priority-weighted delay over 2,000 training episodes, falling steeply at first and levelling off after about 1,500"></div>
+  <div class="tk-pair"><div><h3>On a single line</h3><p>The same method also scheduled 60 trains running both ways along a 110 km line. Each coloured line is one train, and the flat steps are stops.</p></div><img src="/portfolio/assets/single-line-DgP4Stw6.png" loading="lazy" width="1594" height="1990" alt="Chart of distance against time for 60 trains running in both directions along a 110 km line"></div>
+</section>
+<section><h2>Limits</h2><ul class="tk-limits"><li>The crossing has only been tested in simulation, on a small network with a few trains.</li><li>Many training runs fail. In one set of 2,000 episodes, 713 (36%) succeeded.</li><li>It has not yet been compared with other schedulers on the same trains.</li></ul><p>The next steps are larger networks and deep reinforcement learning methods such as DQN and PPO.</p></section>
+<section class="tk-facts"><div><h2>Built with</h2><ul class="tools"><li>Python</li></ul><p>Tabular Q-learning and a discrete-event simulator</p></div><div><h2>Date</h2><p>To be confirmed</p></div></section>
+<section><h2>Gallery</h2><div class="gallery"><figure><img src="/portfolio/assets/network-CEscqtoY.png" alt="Graph of two railway lines meeting at a red diamond, with groups of parallel tracks along each line" loading="lazy"><figcaption>The Nagpur crossing simplified to a graph. The red diamond holds one train at a time.</figcaption></figure><figure><img src="/portfolio/assets/schedule-north-south-BW1-0mY3.jpg" alt="Chart of distance against time for three trains on the north-south line, each reaching the crossing zone at a different time" loading="lazy"><figcaption>North-south line: train 1 (blue), train 4 (orange) and train 5 (green). The yellow band is the crossing.</figcaption></figure><figure><img src="/portfolio/assets/schedule-east-west-CTPiuSrx.jpg" alt="Chart of distance against time for three trains on the east-west and branch lines, with flat stretches where trains wait" loading="lazy"><figcaption>East-west and branch lines. Flat stretches are trains waiting.</figcaption></figure><figure><img src="/portfolio/assets/learning-BzfR80oj.jpg" alt="Chart of priority-weighted delay over 2,000 training episodes, falling steeply at first and levelling off after about 1,500" loading="lazy"><figcaption>Priority-weighted delay (J) over 2,000 training episodes at the crossing. Lower is better.</figcaption></figure><figure><img src="/portfolio/assets/q-values-bkztSPW4.jpg" alt="Cumulative distribution of the learned values for the move action after 1, 100, 300, 500 and 700 episodes" loading="lazy"><figcaption>Learned values for moving. The curves settle as training goes on.</figcaption></figure><figure><img src="/portfolio/assets/single-line-DgP4Stw6.png" alt="Chart of distance against time for 60 trains running in both directions along a 110 km line" loading="lazy"><figcaption>The learned schedule for 60 trains running both ways on a single 110 km line.</figcaption></figure></div></section>
+<p class="tk-credit">From the paper “Multi-line Railway Scheduling Using Q-learning: Diamond Crossing” by Aarush Jaiswal, Abhinav S, Aditya K, Atharva S and Oshi Khabya. The method builds on H. Khadilkar’s work on <cite>scalable reinforcement learning for scheduling railway lines</cite> (2019) and Critical-First ordering (2017).</p>
+<nav class="more" aria-label="More projects"><a href="/portfolio/projects/">All projects</a><a href="/portfolio/projects/rop-detection/">Next: ROP Detection</a></nav>
+  </main>
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>

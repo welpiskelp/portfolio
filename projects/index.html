@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects. Ground Station</title>
+  <meta name="description" content="Every experiment in Aarush’s research archive." />
+  <meta name="theme-color" content="#1a1511" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4d8b6'/%3E%3Crect x='4' y='5' width='24' height='20' rx='5' fill='%231d2116'/%3E%3Cpath d='M7 16h5l2-6 4 11 2-5h5' stroke='%23cbd68f' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  <script>/* Without this class the page shows its plain, finished state. It is taken away again if the scripts don't start. */
+  document.documentElement.classList.add('js');
+  (function () { var on; try { on = localStorage.getItem('lab-motion') === 'on'; } catch (e) {} if (!on && matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('still'); })();
+  setTimeout(function () { if (!window.labReady) document.documentElement.classList.remove('js'); }, 5000);</script>
+  <script type="module" crossorigin src="/portfolio/assets/dom-e21GRoJD.js"></script>
+  <script type="module" crossorigin src="/portfolio/assets/shared-DJfSSIxi.js"></script>
+  <script type="module" crossorigin src="/portfolio/assets/projects-C3q5D6xv.js"></script>
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/shared-CtsxzOGV.css">
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/projects-DaiecXNj.css">
+</head>
+<body class="archive-room">
+  <a class="skip" href="#archive">Skip to the projects</a>
+  <nav class="annun" aria-label="Main"><a href="/portfolio/">Home</a><a href="/portfolio/projects/" aria-current="page">Projects</a><a href="/portfolio/blog/">Blog</a><a href="/portfolio/reach-out/">Reach Out</a></nav>
+
+  <main id="archive">
+    <div class="arc-pin">
+      <div class="arc-head"><h1>Research archive</h1><p>Experiments, pulled from the drawer. Open one to read the full file.</p><div class="tabs js-only" role="group" aria-label="Go to an experiment"></div></div>
+      <div class="drawer"><div class="cards"><article class="card" style="--i:0;--s:0.000;--c:#e8dcb9"><div class="tab" aria-hidden="true">BCMT</div><div class="body"><div class="txt"><h3 class="long"><a href="/portfolio/projects/sentinel-snr/">BCMT: Ship-Preserving Satellite Denoising</a></h3><p>Cleans noisy Sentinel-2 satellite images so that small ships can still be detected.</p><dl><div><dt>Result</dt><dd>Finds 40% of ships in noisy images, against 25% for the best competing denoiser and 53% on clean images (10 dB noise, 1 false alarm per km² of water).</dd></div><div><dt>Built with</dt><dd>Custom 12-band transformer (0.27M parameters), blind noise estimation, U-Net ship detector</dd></div></dl></div><img src="/portfolio/assets/cover-EoM0a6G5.jpg" alt="Satellite view of Brest harbour, noisy on the left and restored by BCMT on the right"><span class="stamp">Recall 0.40</span></div></article>
+<article class="card" style="--i:1;--s:0.667;--c:#dccb9f"><div class="tab" aria-hidden="true">Kelpfinance</div><div class="body"><div class="txt"><h3><a href="/portfolio/projects/kelp-finance/">Kelpfinance</a></h3><p>A private spending tracker that runs on your own computer and draws each day's spending as a stalk of kelp.</p><dl><div><dt>Design</dt><dd>No account, no cloud and no dependencies. All data stays in one file on your computer.</dd></div><div><dt>Built with</dt><dd>Plain JavaScript, Node's built-in HTTP server and SQLite, hand-drawn SVG charts</dd></div></dl></div><img src="/portfolio/assets/dark-BNGm2_hz.png" alt="Kelpfinance calendar screen in dark colours, with a strip of kelp stalks rising from water above a month grid shaded by spending"><span class="stamp">0 dependencies</span></div></article>
+<article class="card" style="--i:2;--s:1.333;--c:#e8dcb9"><div class="tab" aria-hidden="true">Tracktion</div><div class="body"><div class="txt"><h3><a href="/portfolio/projects/tracktion/">Tracktion</a></h3><p>Uses Q-learning to schedule trains through a diamond crossing, where two railway lines meet and only one train fits at a time.</p><dl><div><dt>Result</dt><dd>Takes six trains through a one-train crossing without two on it at once. Training cut the average weighted delay by about a third.</dd></div><div><dt>Built with</dt><dd>Python, tabular Q-learning, discrete-event simulation</dd></div></dl></div><img src="/portfolio/assets/cover-DZHDUnqP.png" alt="Railway map of the Nagpur diamond crossing, with two lines drawn in orange and black crossing each other"><span class="stamp">Q-learning</span></div></article>
+<article class="card" style="--i:0;--s:2.000;--c:#dccb9f"><div class="tab" aria-hidden="true">ROP Detection</div><div class="body"><div class="txt"><h3><a href="/portfolio/projects/rop-detection/">ROP Detection</a></h3><p>Estimates whether a newborn's retinal photo shows retinopathy of prematurity, a major cause of preventable childhood blindness.</p><dl><div><dt>Result</dt><dd>Test AUC of 0.825. Caught 8 of 15 images with ROP, and correctly cleared 54 of 61 without it.</dd></div><div><dt>Built with</dt><dd>ResNet-18 with transfer learning, Grad-CAM heatmaps, Flask web app</dd></div></dl></div><img src="/portfolio/assets/app-steps-BLRk2HpI.jpg" alt="The app showing four versions of one retinal photo: original, resized, contrast enhanced and normalised"><span class="stamp">AUC 0.825</span></div></article></div><div class="front" aria-hidden="true"><span class="label">Experiments <br>001 to 004</span><span class="pull"></span></div></div>
+    </div>
+  </main>
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>

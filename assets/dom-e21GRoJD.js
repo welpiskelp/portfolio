@@ -1,0 +1,1 @@
+var e=(e,t=document)=>t.querySelector(e),t=(e,t=document)=>[...t.querySelectorAll(e)],n=document.documentElement.classList.contains(`still`),r=(e,t,n)=>e.style.setProperty(t,n),i=(e,t,n)=>Math.min(t,Math.max(e,n));export{n as a,r as i,t as n,i as r,e as t};

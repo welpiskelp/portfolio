@@ -1,4 +1,4 @@
-# Portfolio: Research Facility 001
+# Portfolio: Ground Station
 
 ```sh
 npm install
@@ -39,6 +39,10 @@ Make a folder in `content/projects` with these files:
 - **`index.html`** is the project's own page, without the `<html>`, `<head>` or navigation, which are added for you. It can have its own `style.css` and `page.js` beside it, as the current projects do. `{{title}}`, `{{description}}`, `{{date}}`, `{{tools}}`, `{{image}}` and `{{gallery}}` are filled in from `project.json`.
 
 If something is missing, the build stops and names the file. Alternative text can be `""` for a purely decorative image in `project.json` or a thumbnail.
+
+## Animations
+
+If the visitor's system asks for reduced motion (on Windows: Settings, Accessibility, Visual effects, Animation effects off), pages open in their finished state. Those visitors get an "Animations" button at the bottom left to turn the animations on.
 
 ## Where everything else is
 

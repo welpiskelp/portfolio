@@ -8,6 +8,8 @@ import { PHASES } from '../src/data/flight.js';
 import { figures } from '../src/figures.js';
 
 export const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+/* Tabs and buttons are narrow, so they show only the part of a title before a colon */
+export const shortTitle = p => p.title.split(': ')[0];
 const MONTHS = 'January February March April May June July August September October November December'.split(' ');
 export const day = s => { const [y, m, d] = s.slice(0, 10).split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 /* Shown in the entry's own time zone, never the reader's or the build computer's */
@@ -63,7 +65,9 @@ export function createRenderer({ root, base, content }) {
   <meta name="theme-color" content="#1a1511" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4d8b6'/%3E%3Crect x='4' y='5' width='24' height='20' rx='5' fill='%231d2116'/%3E%3Cpath d='M7 16h5l2-6 4 11 2-5h5' stroke='%23cbd68f' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
   <script>/* Without this class the page shows its plain, finished state. It is taken away again if the scripts don't start. */
-  document.documentElement.classList.add('js'); setTimeout(function () { if (!window.labReady) document.documentElement.classList.remove('js'); }, 5000);</script>
+  document.documentElement.classList.add('js');
+  (function () { var on; try { on = localStorage.getItem('lab-motion') === 'on'; } catch (e) {} if (!on && matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('still'); })();
+  setTimeout(function () { if (!window.labReady) document.documentElement.classList.remove('js'); }, 5000);</script>
   <script type="module" src="/src/${script}.js"></script>
 </head>
 <body${body ? ` class="${body}"` : ''}>
@@ -78,13 +82,13 @@ ${main}
   }
 
   /* ---------- Projects ---------- */
-  const card = (p, i, n) => `<article class="card" style="--i:${i % 3};--s:${(i * 2 / Math.max(2, n - 1)).toFixed(3)};--c:${i % 2 ? '#dccb9f' : '#e8dcb9'}"><div class="tab" aria-hidden="true">${esc(p.title)}</div><div class="body"><div class="txt"><h3><a href="${url(`projects/${p.slug}/`)}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p><dl>${p.fact ? `<div><dt>${esc(p.fact.label)}</dt><dd>${esc(p.fact.text)}</dd></div>` : ''}<div><dt>Built with</dt><dd>${esc(p.builtWith ?? p.tools.join(', '))}</dd></div></dl></div>${picture(p, p.image, p.imageAlt)}${p.stamp ? `<span class="stamp">${esc(p.stamp)}</span>` : ''}</div></article>`;
+  const card = (p, i, n) => `<article class="card" style="--i:${i % 3};--s:${(i * 2 / Math.max(2, n - 1)).toFixed(3)};--c:${i % 2 ? '#dccb9f' : '#e8dcb9'}"><div class="tab" aria-hidden="true">${esc(shortTitle(p))}</div><div class="body"><div class="txt"><h3${p.title.length > 24 ? ' class="long"' : ''}><a href="${url(`projects/${p.slug}/`)}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p><dl>${p.fact ? `<div><dt>${esc(p.fact.label)}</dt><dd>${esc(p.fact.text)}</dd></div>` : ''}<div><dt>Built with</dt><dd>${esc(p.builtWith ?? p.tools.join(', '))}</dd></div></dl></div>${picture(p, p.image, p.imageAlt)}${p.stamp ? `<span class="stamp">${esc(p.stamp)}</span>` : ''}</div></article>`;
   const cards = () => projects.map((p, i) => card(p, i, projects.length)).join('\n');
 
   /* The drawer, with every card in it */
   function projectList() {
     const n = projects.length;
-    return shell({ title: 'Projects. Research Facility 001', description: 'Every experiment in Aarush’s research archive.', script: 'projects', body: 'archive-room', here: 'projects', skip: ['archive', 'Skip to the projects'],
+    return shell({ title: 'Projects. Ground Station', description: 'Every experiment in Aarush’s research archive.', script: 'projects', body: 'archive-room', here: 'projects', skip: ['archive', 'Skip to the projects'],
       main: `  <main id="archive">
     <div class="arc-pin">
       <div class="arc-head"><h1>Research archive</h1><p>${n ? 'Experiments, pulled from the drawer. Open one to read the full file.' : 'No experiments on file yet.'}</p><div class="tabs js-only" role="group" aria-label="Go to an experiment"></div></div>
@@ -102,8 +106,8 @@ ${main}
       gallery: p.gallery.length ? `<div class="gallery">${p.gallery.map(g => `<figure><img src="${esc(asset(p, g.src))}" alt="${esc(g.alt)}" loading="lazy">${g.caption || g.placeholder ? `<figcaption>${g.placeholder ? '<b>Placeholder.</b> ' : ''}${esc(g.caption ?? '')}</figcaption>` : ''}</figure>`).join('')}</div>` : '',
     });
     const next = projects[(projects.indexOf(p) + 1) % projects.length];
-    const more = `<nav class="more" aria-label="More projects"><a href="${url('projects/')}">All projects</a>${next !== p ? `<a href="${url(`projects/${next.slug}/`)}">Next: ${esc(next.title)}</a>` : ''}</nav>`;
-    return shell({ title: `${p.title}. Research Facility 001`, description: p.description, script: 'projects', body: 'archive-room', here: 'projects', skip: ['project', 'Skip to the project'], main: `  <main class="project p-${p.slug}" id="project">\n${body.trim()}\n${more}\n  </main>` });
+    const more = `<nav class="more" aria-label="More projects"><a href="${url('projects/')}">All projects</a>${next !== p ? `<a href="${url(`projects/${next.slug}/`)}">Next: ${esc(shortTitle(next))}</a>` : ''}</nav>`;
+    return shell({ title: `${p.title}. Ground Station`, description: p.description, script: 'projects', body: 'archive-room', here: 'projects', skip: ['project', 'Skip to the project'], main: `  <main class="project p-${p.slug}" id="project">\n${body.trim()}\n${more}\n  </main>` });
   }
 
   /* ---------- Blog ---------- */
@@ -129,11 +133,11 @@ ${main}
   const ROCKET = `<svg class="rocket" viewBox="0 0 120 300"><g class="flame"><path d="M44 236Q38 268 60 298Q82 268 76 236Z" fill="#c8703a"/><path d="M52 236Q49 256 60 276Q71 256 68 236Z" fill="#f6dba2"/></g><g stroke="#1a1511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="leg l"><path d="M42 206L12 262M42 226L16 254M4 263H22" fill="none" stroke="#a99b76" stroke-width="6"/></g><g class="leg r"><path d="M78 206L108 262M78 226L104 254M98 263H116" fill="none" stroke="#a99b76" stroke-width="6"/></g><path d="M40 160L22 214L40 204ZM80 160L98 214L80 204Z" fill="#74765a"/><path d="M40 78Q42 28 60 6Q78 28 80 78Z" fill="#c8703a"/><path d="M40 78H80V222H40Z" fill="#e4d8b6"/><path d="M40 138H80V152H40Z" fill="#c8703a"/><circle cx="60" cy="108" r="11" fill="#1d2116"/><path d="M46 222H74L79 238H41Z" fill="#55583f"/></g></svg>`;
   function blogList() {
     const list = entries.map(e => `<li>${e.thumbnail ? `<img src="${esc(asset(e, e.thumbnail))}" alt="${esc(e.thumbnailAlt)}" loading="lazy">` : ''}<div><p class="sol">${logLine(e)}</p><h2><a href="${link(e)}">${esc(e.title)}</a></h2><p>${esc(e.description)}</p>${dates(e)}<p class="by">${esc(info(e))}</p></div></li>`).join('\n');
-    return shell({ title: 'Blog. Research Facility 001', description: 'Aarush’s lab log: models, trains, rockets and what went wrong along the way.', script: 'log', body: 'room', here: 'blog', skip: ['log', 'Skip to the log'], main: `  <main class="logbook">
+    return shell({ title: 'Blog. Ground Station', description: 'Aarush’s lab log: models, trains, rockets and what went wrong along the way.', script: 'log', body: 'room', here: 'blog', skip: ['log', 'Skip to the log'], main: `  <main class="logbook">
     <div class="log-main">
       <header><h1>Lab log</h1><p>What I tried and what went wrong, newest first. Each entry has two dates: one for Earth and one for Mars.</p></header>
-      ${entries.length ? `<ol class="log" id="log">${list}</ol>` : '<p class="log-none" id="log">Nothing published yet. The first entry is on its way.</p>'}
-      <p class="log-end">End of the log</p>
+      ${entries.length ? `<ol class="log" id="log">${list}</ol>` : '<p class="log-none" id="log">Listings OTW.</p>'}
+      ${entries.length ? '<p class="log-end">End of the log</p>' : ''}
     </div>
     <div class="descent" aria-hidden="true"><div class="shaft">${ROCKET}<div class="dust"></div><div class="pad"></div></div></div>
   </main>` });
@@ -174,7 +178,7 @@ ${main}
   </section>` : '';
   function latestBlog() {
     const e = entries[0];
-    const frame = e ? `${e.thumbnail ? `<img src="${esc(asset(e, e.thumbnail))}" alt="${esc(e.thumbnailAlt)}">` : ''}<div><p class="film-by">${logLine(e)}</p><h3><a href="${link(e)}">${esc(e.title)}</a></h3><p>${esc(e.description)}</p><p>${esc(info(e))}</p></div>` : '<div><h3>Still developing</h3><p>The first entry isn’t published yet.</p></div>';
+    const frame = e ? `${e.thumbnail ? `<img src="${esc(asset(e, e.thumbnail))}" alt="${esc(e.thumbnailAlt)}">` : ''}<div><p class="film-by">${logLine(e)}</p><h3><a href="${link(e)}">${esc(e.title)}</a></h3><p>${esc(e.description)}</p><p>${esc(info(e))}</p></div>` : '<div><h3>Listings OTW</h3><p>No blog entries yet.</p></div>';
     return `  <section id="latest-blog">
     <header class="lab-head"><h2>Latest blog</h2><p>The newest frame on the roll. <a href="${url('blog/')}">${e ? 'See all entries' : 'Go to the blog'}</a></p></header>
     <div class="film"><i aria-hidden="true"></i><article class="frame${e ? '' : ' blank'}">${frame}</article><i aria-hidden="true"></i></div>
@@ -184,7 +188,7 @@ ${main}
     heading, email: esc(site.email),
     links: [[`mailto:${site.email}`, site.email], [site.github, 'GitHub'], [site.linkedin, 'LinkedIn']].filter(([h]) => h).map(([h, t]) => `<a href="${esc(h)}">${esc(t)}</a>`).join(''),
   }).trimEnd();
-  const reachOut = () => shell({ title: 'Reach Out. Research Facility 001', description: 'Send Aarush a message.', script: 'reach-out', body: 'reach', here: 'reach-out', skip: ['transmission', 'Skip to the message form'], main: `  <main>\n${transmitter('h1')}\n  </main>` });
+  const reachOut = () => shell({ title: 'Reach Out. Ground Station', description: 'Send Aarush a message.', script: 'reach-out', body: 'reach', here: 'reach-out', skip: ['transmission', 'Skip to the message form'], main: `  <main>\n${transmitter('h1')}\n  </main>` });
 
   function home() {
     const main = fill(template('home.html'), path.join(root, 'src/pages/home.html'), {
@@ -193,7 +197,7 @@ ${main}
       phases: `<dl class="no-js">${PHASES.map(([name, who, text]) => `<div><dt>${name}, ${esc(who)}</dt><dd>${text}</dd></div>`).join('')}</dl>`,
       tools: `<dl class="no-js">${tools.map(g => `<div><dt>${esc(g.name)}</dt><dd>${esc(g.tools.join(', '))}</dd></div>`).join('')}</dl>`,
     });
-    return shell({ title: 'Research Facility 001. Aarush', description: 'Aarush’s portfolio as a dormant research facility. Scroll to bring it back online.', script: 'home', here: 'home', skip: ['transmission', 'Skip to contact'], main });
+    return shell({ title: 'Ground Station. Aarush', description: 'Aarush’s portfolio as a dormant ground station. Scroll to bring it back online.', script: 'home', here: 'home', skip: ['transmission', 'Skip to contact'], main });
   }
 
   /* Page file -> function that writes it */

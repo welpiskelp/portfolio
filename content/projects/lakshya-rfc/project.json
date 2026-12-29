@@ -1,0 +1,39 @@
+{
+  "title": "Lakshya RFC",
+  "description": "A flight computer that follows a rocket from the pad to landing, deploying its payload and parachutes along the way.",
+  "date": "2025-10-29",
+  "tools": [
+    "C++"
+  ],
+  "builtWith": "C++ on a Teensy board, with barometer, motion sensor, GPS and LoRa radio",
+  "image": "images/rfc1.jpg",
+  "imageAlt": "View down the side of the Lakshya rocket in flight, with its yellow and green payload falling away behind the fins",
+  "draft": true,
+  "gallery": [
+    {
+      "src": "images/rfc2.jpg",
+      "alt": "View down the side of the rocket in flight, with fields, roads and a river far below",
+      "caption": "Coasting upwards after the motor has burned out."
+    },
+    {
+      "src": "images/states.png",
+      "alt": "Flow diagram of the eight flight states, from initialising to touchdown confirmed",
+      "caption": "The eight flight states and what moves the computer from one to the next."
+    },
+    {
+      "src": "images/architecture.png",
+      "alt": "Diagram of sensors and radio commands feeding the flight computer, which drives the pyro channels, memory, logs and buzzer",
+      "caption": "How the sensors, software and outputs connect."
+    },
+    {
+      "src": "images/logging.png",
+      "alt": "Diagram of log records going straight to USB and radio, and through two buffers to the SD card",
+      "caption": "Where each log record goes."
+    }
+  ],
+  "fact": {
+    "label": "Achievement",
+    "text": "1st place nationally at the IN-SPACE Model Rocketry Competition (ISRO / Astronautical Society of India), reaching 997.77 m against a 1 km target."
+  },
+  "stamp": "997.77 m"
+}

@@ -3,10 +3,11 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './lib/scroll.js';
 import { $, $$, reduced, clamp } from './lib/dom.js';
+import { fitCards } from './lib/fit.js';
 
-const tabs = $('.tabs'), cards = $$('.card');
+const tabs = $('.tabs'), cards = $$('.card'); fitCards(cards);
 cards.forEach((c, i) => {
-  const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>00${i + 1}</span>`; b.append($('h3', c).textContent); tabs.append(b);
+  const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>00${i + 1}</span>`; b.append($('.tab', c).textContent); tabs.append(b);
   b.onclick = () => { if (reduced) return setTab(i), c.scrollIntoView({ block: 'center' }); const st = arcT.scrollTrigger; scrollTo({ top: st.start + (st.end - st.start) * ((i + .74) / arcT.duration()), behavior: 'smooth' }); };
 });
 const tb = $$('button', tabs), setTab = i => tb.forEach((b, j) => b.toggleAttribute('aria-current', i === j)); setTab(0);

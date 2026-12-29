@@ -4,14 +4,20 @@
     "C",
     "C++",
     "SQL",
-    "MATLAB"
+    "MATLAB",
+    "JavaScript",
+    "HTML",
+    "CSS"
   ],
   "Frameworks and libraries": [
     "PyTorch",
     "OpenCV",
     "NumPy",
     "Pandas",
-    "Django"
+    "Django",
+    "Streamlit",
+    "Flask",
+    "scikit-learn"
   ],
   "Distributed systems": [
     "Apache Spark",
@@ -25,6 +31,8 @@
     "Linux",
     "VS Code",
     "Docker",
-    "PostgreSQL"
+    "PostgreSQL",
+    "SQLite",
+    "Node.js"
   ]
 }

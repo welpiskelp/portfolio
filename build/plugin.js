@@ -2,7 +2,7 @@
 import path from 'node:path';
 import { normalizePath } from 'vite';
 import { loadContent } from './content.js';
-import { createRenderer } from './render.js';
+import { createRenderer, shortTitle } from './render.js';
 
 export function publishing() {
   const VIRTUAL = 'virtual:content', RESOLVED = '\0' + VIRTUAL;
@@ -27,7 +27,7 @@ export function publishing() {
     load(id) {
       if (id === RESOLVED) {
         const { projects, entries, tools } = content;
-        return `export const projects = ${JSON.stringify(projects.map(p => ({ title: p.title, url: `${base}projects/${p.slug}/`, tools: p.tools })))};\nexport const entries = ${JSON.stringify(entries.map(e => ({ slug: e.slug, title: e.title, url: `${base}blog/${e.slug}/` })))};\nexport const tools = ${JSON.stringify(tools)};`;
+        return `export const projects = ${JSON.stringify(projects.map(p => ({ title: shortTitle(p), url: `${base}projects/${p.slug}/`, tools: p.tools })))};\nexport const entries = ${JSON.stringify(entries.map(e => ({ slug: e.slug, title: e.title, url: `${base}blog/${e.slug}/` })))};\nexport const tools = ${JSON.stringify(tools)};`;
       }
       if (id.endsWith('.html')) { const f = pageOf(id); if (f) return pages.get(f)(); }
     },

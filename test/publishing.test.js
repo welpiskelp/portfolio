@@ -88,7 +88,7 @@ test('Home shows the newest project and entry, and follows a changed date', t =>
 });
 test('Home works with nothing published', t => {
   const root = site(t, { ...entry('---\nHello', 'draft: true\n---\nHello'), ...project({ draft: true }) }), h = pages(root).get('index.html')();
-  assert.match(part(h, 'latest-blog'), /isn’t published yet/); assert.equal(part(h, 'latest-project'), ''); assert.match(pages(root).get('projects/index.html')(), /No experiments on file yet/);
+  assert.match(part(h, 'latest-blog'), /Listings OTW/); assert.equal(part(h, 'latest-project'), ''); assert.match(pages(root).get('projects/index.html')(), /No experiments on file yet/);
 });
 test('the contact address comes from site.json, and a bad one stops the build', t => {
   const p = pages(site(t)); for (const f of ['index.html', 'reach-out/index.html']) { assert.match(p.get(f)(), /data-to="me@example\.org"/); assert.match(p.get(f)(), /href="mailto:me@example\.org"/); assert.doesNotMatch(p.get(f)(), /LinkedIn/); }

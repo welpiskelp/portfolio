@@ -1,0 +1,52 @@
+{
+  "title": "Kelpfinance",
+  "description": "A private spending tracker that runs on your own computer and draws each day's spending as a stalk of kelp.",
+  "date": "2026-12-26",
+  "tools": [
+    "JavaScript",
+    "Node.js",
+    "SQLite",
+    "HTML",
+    "CSS"
+  ],
+  "builtWith": "Plain JavaScript, Node's built-in HTTP server and SQLite, hand-drawn SVG charts",
+  "image": "images/dark.png",
+  "imageAlt": "Kelpfinance calendar screen in dark colours, with a strip of kelp stalks rising from water above a month grid shaded by spending",
+  "gallery": [
+    {
+      "src": "images/quick-entry.png",
+      "alt": "Entry box holding two typed expenses, with a preview below showing each amount, its category and what two friends owe",
+      "caption": "One line adds several expenses. The preview shows how it was read, including who owes what.",
+      "placeholder": false
+    },
+    {
+      "src": "images/analytics.png",
+      "alt": "Analytics screen with four summary tiles, a chart of categories above and below usual, and spending by month",
+      "caption": "This month against the average of the last three, up to the same day.",
+      "placeholder": false
+    },
+    {
+      "src": "images/habits.png",
+      "alt": "Habits screen with sliders for six spending categories and suggestions below them",
+      "caption": "Sliders show what cutting back would save. Suggestions come from your own spending.",
+      "placeholder": false
+    },
+    {
+      "src": "images/jars.png",
+      "alt": "Six jars filled to different levels, two of them red because they are over budget",
+      "caption": "The six-jar budget. A red jar is over its share.",
+      "placeholder": false
+    },
+    {
+      "src": "images/cover.png",
+      "alt": "The calendar screen in light colours",
+      "caption": "The same screen in light colours. The app can follow the device setting.",
+      "placeholder": false
+    }
+  ],
+  "fact": {
+    "label": "Design",
+    "text": "No account, no cloud and no dependencies. All data stays in one file on your computer."
+  },
+  "stamp": "0 dependencies"
+}

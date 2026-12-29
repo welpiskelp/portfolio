@@ -1,37 +1,55 @@
 {
   "title": "Tracktion",
-  "description": "Schedules trains running both ways on multi-track railways, keeping priority-weighted delay low.",
+  "description": "Uses Q-learning to schedule trains through a diamond crossing, where two railway lines meet and only one train fits at a time.",
   "date": "2026-01-02",
   "datePlaceholder": true,
   "tools": [
     "Python"
   ],
-  "builtWith": "Python, discrete-event simulation",
-  "image": "images/schematic.svg",
-  "imageAlt": "Three railway tracks joined by crossovers, above a grid of learned values",
+  "builtWith": "Python, tabular Q-learning, discrete-event simulation",
+  "image": "images/cover.png",
+  "imageAlt": "Railway map of the Nagpur diamond crossing, with two lines drawn in orange and black crossing each other",
   "gallery": [
     {
-      "src": "images/placeholder-network.svg",
-      "alt": "Placeholder sketch of the railway network",
-      "caption": "A map of the simulated network will go here.",
-      "placeholder": true
+      "src": "images/network.png",
+      "alt": "Graph of two railway lines meeting at a red diamond, with groups of parallel tracks along each line",
+      "caption": "The Nagpur crossing simplified to a graph. The red diamond holds one train at a time.",
+      "placeholder": false
     },
     {
-      "src": "images/placeholder-delay.svg",
-      "alt": "Placeholder sketch of a delay chart",
-      "caption": "A chart of delay during training will go here.",
-      "placeholder": true
+      "src": "images/schedule-north-south.jpg",
+      "alt": "Chart of distance against time for three trains on the north-south line, each reaching the crossing zone at a different time",
+      "caption": "North-south line: train 1 (blue), train 4 (orange) and train 5 (green). The yellow band is the crossing.",
+      "placeholder": false
     },
     {
-      "src": "images/placeholder-timetable.svg",
-      "alt": "Placeholder sketch of a train graph",
-      "caption": "A graph of train movements will go here.",
-      "placeholder": true
+      "src": "images/schedule-east-west.jpg",
+      "alt": "Chart of distance against time for three trains on the east-west and branch lines, with flat stretches where trains wait",
+      "caption": "East-west and branch lines. Flat stretches are trains waiting.",
+      "placeholder": false
+    },
+    {
+      "src": "images/learning.jpg",
+      "alt": "Chart of priority-weighted delay over 2,000 training episodes, falling steeply at first and levelling off after about 1,500",
+      "caption": "Priority-weighted delay (J) over 2,000 training episodes at the crossing. Lower is better.",
+      "placeholder": false
+    },
+    {
+      "src": "images/q-values.jpg",
+      "alt": "Cumulative distribution of the learned values for the move action after 1, 100, 300, 500 and 700 episodes",
+      "caption": "Learned values for moving. The curves settle as training goes on.",
+      "placeholder": false
+    },
+    {
+      "src": "images/single-line.png",
+      "alt": "Chart of distance against time for 60 trains running in both directions along a 110 km line",
+      "caption": "The learned schedule for 60 trains running both ways on a single 110 km line.",
+      "placeholder": false
     }
   ],
   "fact": {
-    "label": "Method",
-    "text": "Learns from local congestion and train priority, so the same policy can be reused on other networks."
+    "label": "Result",
+    "text": "Takes six trains through a one-train crossing without two on it at once. Training cut the average weighted delay by about a third."
   },
   "stamp": "Q-learning"
 }

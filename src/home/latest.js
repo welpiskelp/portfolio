@@ -2,8 +2,9 @@
 import { gsap } from 'gsap';
 import { $, $$, reduced } from '../lib/dom.js';
 import { onEnter } from '../lib/scroll.js';
+import { fitCards } from '../lib/fit.js';
 
-const card = $('#latest-project .card');
+const card = $('#latest-project .card'); if (card) fitCards([card]);
 if (card && !reduced) {
   const ln = $$('[data-d]', card), stamp = $('.stamp', card), tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#latest-project', start: 'top 70%', end: 'top top', scrub: .5 } });
   tl.fromTo(card, { yPercent: 70, rotationX: -30 }, { yPercent: 0, rotationX: 0, duration: .5, ease: 'power2.out' }, 0);

@@ -1,0 +1,45 @@
+<link rel="stylesheet" href="style.css">
+<div class="lk-head">
+  <header><h1>{{title}}</h1><p class="lead">{{description}}</p>
+    <p class="lk-result">Lakshya reached <b>997.77 m</b> against a 1 km target and placed first in the country.</p>
+    <p class="lk-role">I wrote all of the flight computer’s code.</p>
+    <p class="lk-small">IN-SPACE Model Rocketry Competition, run with ISRO and the Astronautical Society of India.</p></header>
+  <div>{{image}}<p class="lk-small">The payload leaving the rocket, seen from the onboard camera.</p></div>
+</div>
+<section><h2>The job</h2><p>RFC stands for rocket flight code. Once the rocket leaves the pad, nobody can step in, so the computer has to work out where it is in the flight from its own sensors. Then it has to fire the right charge at the right time. Too early or too late, and the payload or the rocket could be lost.</p></section>
+<section class="lk-bench">
+  <h2>One flight, eight states</h2>
+  <p>The computer is always in one of eight states. Each has its own job, and its own test for moving on.<span class="js-only"> Step through a flight to see them.</span></p>
+  <div class="lk-sim js-only">
+    <svg viewBox="0 0 760 370" role="img" aria-label="Sketch of the flight path, with the rocket at its position in the chosen state"></svg>
+    <div class="p-ctl"><p class="lk-say" aria-live="polite"></p><h3>Charge channels</h3><ul class="lk-lamps"></ul><div class="lk-keys"><button type="button" class="lk-back">Back</button><button type="button" class="lk-next">Next</button></div></div>
+  </div>
+  <div class="lk-scroll" tabindex="0" role="region" aria-label="The eight flight states"><table>
+    <thead><tr><th scope="col">State</th><th scope="col">What it does</th><th scope="col">Moves on when</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Initialising</th><td>Measures the air pressure at ground level</td><td>Calibrated and told to start</td></tr>
+      <tr><th scope="row">Standby</th><td>Watches for launch</td><td>Acceleration has passed 20 m/s², then height passes 50 m</td></tr>
+      <tr><th scope="row">Liftoff</th><td>Looks for the top of the flight</td><td>Height is falling, or the backup timer runs out</td></tr>
+      <tr><th scope="row">Apogee</th><td>Releases the payload, then the main parachute</td><td>The charges have fired</td></tr>
+      <tr><th scope="row">Main ejected</th><td>Hands over to descent</td><td>Straight away</td></tr>
+      <tr><th scope="row">Descent</th><td>Fires the backup main charge, then cuts the reefing line below 350 m so the parachute opens fully</td><td>The line is cut</td></tr>
+      <tr><th scope="row">Parachute open</th><td>Watches for landing</td><td>Vertical speed stays within 0.25 m/s for 6 checks</td></tr>
+      <tr><th scope="row">Touchdown</th><td>Turns every charge channel off</td><td>End of flight</td></tr>
+    </tbody></table></div>
+  <p class="note">This is the sequence as designed. The flight path is a sketch, not flight data.</p>
+</section>
+<section><h2>Design choices</h2>
+  <dl class="lk-how">
+    <div><dt>Finding the top</dt><dd>Barometer readings jump around, so one low reading proves nothing. The design takes a reading every half second, and needs three falls in a row and a 2 m drop from the peak.</dd></div>
+    <div><dt>A second way to decide</dt><dd>A flight timer backs up the barometer, and the main parachute has a second charge.</dd></div>
+    <div><dt>Surviving a reset</dt><dd>Every change of state is saved to permanent memory, so a computer that restarts in the air can pick up where it was.</dd></div>
+    <div><dt>Checks on the pad</dt><dd>It halts with three beeps if the barometer or motion sensor fails. Otherwise it waits for radio commands to calibrate or start.</dd></div>
+  </dl>
+</section>
+<section class="lk-wide"><h2>Hardware and software</h2><p>A Teensy board reads a BMP390 barometer, an LSM6DSO32 motion sensor, GPS and the battery voltage. It controls five charge channels: two for the payload, two for the main parachute and one for the reefing line.</p>
+  <div class="lk-pic" tabindex="0" role="region" aria-label="System diagram"><img src="images/architecture.png" loading="lazy" width="1568" height="1228" alt="Diagram of sensors and radio commands feeding the flight computer, which drives the pyro channels, memory, logs and buzzer"></div></section>
+<section class="lk-wide"><h2>Logging</h2><p>Every 7 seconds the design sends a packet with height, position, motion, battery voltage and flight state. Records go straight to USB and the LoRa radio, and through buffers to an SD card. Important messages have their own buffer, which is written first.</p>
+  <div class="lk-pic" tabindex="0" role="region" aria-label="Logging diagram"><img src="images/logging.png" loading="lazy" width="1568" height="446" alt="Diagram of log records going straight to USB and radio, and through two buffers to the SD card"></div></section>
+<section class="lk-facts"><div><h2>Built with</h2>{{tools}}<p>Teensy, BMP390 barometer, LSM6DSO32 motion sensor, GPS, LoRa radio, SD card</p></div><div><h2>Date</h2><p>{{date}}</p></div></section>
+<section><h2>Gallery</h2>{{gallery}}</section>
+<script type="module" src="page.js"></script>

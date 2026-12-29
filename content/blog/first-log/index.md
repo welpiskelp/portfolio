@@ -6,6 +6,7 @@ topic: Placeholder
 thumbnail: images/placeholder.svg
 thumbnailAlt: Placeholder sketch of an antenna on a hill, under a large orange planet
 placeholder: true
+draft: true
 ---
 This is a placeholder. My first real entry will take its place.
 

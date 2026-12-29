@@ -1,38 +1,69 @@
 {
   "title": "ROP Detection",
-  "description": "Screens retinal images for retinopathy of prematurity, a major cause of preventable childhood blindness.",
+  "description": "Estimates whether a newborn's retinal photo shows retinopathy of prematurity, a major cause of preventable childhood blindness.",
   "date": "2026-01-01",
   "datePlaceholder": true,
   "tools": [
     "Python",
-    "PyTorch"
+    "PyTorch",
+    "OpenCV",
+    "scikit-learn",
+    "Flask",
+    "JavaScript"
   ],
-  "builtWith": "ResNet-18, transfer learning",
-  "image": "images/schematic.svg",
-  "imageAlt": "Retinal image with vessels spreading from the optic disc and a ridge at their edge",
+  "builtWith": "ResNet-18 with transfer learning, Grad-CAM heatmaps, Flask web app",
+  "image": "images/app-steps.jpg",
+  "imageAlt": "The app showing four versions of one retinal photo: original, resized, contrast enhanced and normalised",
   "gallery": [
     {
-      "src": "images/placeholder-roc.svg",
-      "alt": "Placeholder sketch of the ROC curve",
-      "caption": "The measured ROC curve will go here.",
-      "placeholder": true
+      "src": "images/app-home.jpg",
+      "alt": "Dark web page titled AI-Powered Retinopathy Detection, with a box for dropping in a retinal image",
+      "caption": "The web app, where you upload a retinal photo."
     },
     {
-      "src": "images/placeholder-confusion.svg",
-      "alt": "Placeholder sketch of the confusion matrix",
-      "caption": "The confusion matrix will go here.",
-      "placeholder": true
+      "src": "images/app-steps.jpg",
+      "alt": "Four versions of one retinal photo: original, resized, contrast enhanced and normalised",
+      "caption": "The app shows each preparation step."
     },
     {
-      "src": "images/placeholder-pipeline.svg",
-      "alt": "Placeholder sketch of the image pipeline",
-      "caption": "The steps from scan to model input will go here.",
-      "placeholder": true
+      "src": "images/app-found.jpg",
+      "alt": "App results panel showing a 70% ROP probability and the label ROP Positive",
+      "caption": "A correct detection, scored at 70%."
+    },
+    {
+      "src": "images/app-missed.jpg",
+      "alt": "App results panel showing a 13% ROP probability and the label ROP Negative",
+      "caption": "A miss: this image is labelled ROP, but the model gave it 13%."
+    },
+    {
+      "src": "images/app-heatmap.jpg",
+      "alt": "Heatmap laid over a retinal photo, strongest on the right where the blood vessels are",
+      "caption": "A heatmap from the deepest layer of the network."
+    },
+    {
+      "src": "images/pipeline.png",
+      "alt": "Diagram of the steps from upload, through image preparation and ResNet-18, to the results page",
+      "caption": "The path from upload to results."
+    },
+    {
+      "src": "images/model.png",
+      "alt": "Diagram of the ResNet-18 network followed by a small two-layer classification head",
+      "caption": "The model: ResNet-18 with a new classification head."
+    },
+    {
+      "src": "images/training.png",
+      "alt": "Charts of loss and AUC over 50 epochs. Validation is best at epoch 7 while training keeps improving",
+      "caption": "Training over 50 epochs. The version from epoch 7 was kept."
+    },
+    {
+      "src": "images/results.png",
+      "alt": "ROC curves with AUC 0.784 and 0.825, and a confusion matrix of 54, 7, 7 and 8 images",
+      "caption": "Results on 76 test images."
     }
   ],
   "fact": {
     "label": "Result",
-    "text": "86.9% accuracy, 77.2% sensitivity and 87.5% specificity on the test set."
+    "text": "Test AUC of 0.825. Caught 8 of 15 images with ROP, and correctly cleared 54 of 61 without it."
   },
-  "stamp": "AUC 0.874"
+  "stamp": "AUC 0.825"
 }

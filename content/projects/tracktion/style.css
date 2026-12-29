@@ -1,10 +1,15 @@
 .p-tracktion{background:#1d2119;color:var(--cream);box-shadow:inset 0 0 0 10px #55583f,0 14px 34px rgba(25,20,12,.4)}
-.p-tracktion h1{color:var(--ph)}.tk-panel{background:#0f120c;border:3px solid #74765a;padding:clamp(1rem,2.6vw,2rem)}
-.tk-line svg{display:block;width:100%;height:auto}.tk-line text{font:500 17px "Martian Mono Variable",monospace;font-stretch:80%;fill:var(--cream)}
-.tk-desk{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:1.2rem 2.4rem;align-items:end;margin:1.2rem 0 1.6rem}.tk-desk h3{margin-bottom:.6rem}.tk-desk [role=group]{display:flex;flex-wrap:wrap;gap:5px}
-.p-tracktion .tk-say{font-weight:700;color:var(--ph);min-height:3.1em;align-self:center}
-.tk-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));gap:2.4rem}.tk-cols>*{min-width:0}.tk-cols .main-image{margin-top:1.2rem;background:#e8dcb9}
-.tk-scroll{overflow-x:auto;margin-top:1rem}.tk-scroll table{border-collapse:collapse;width:100%;font-size:1rem}.tk-scroll th,.tk-scroll td{border:1px solid #74765a;padding:.34rem .6rem;text-align:left;white-space:nowrap}.tk-scroll td{text-align:right}
-.tk-scroll tr.on{background:#e4d8b6;color:#1a1511}.tk-scroll tr.on .best{background:var(--or);font-weight:700}
-.p-tracktion .tools li{color:var(--ink)}.p-tracktion .gallery img{border-color:#74765a}.tk-facts{display:grid;grid-template-columns:2fr 1fr;gap:2rem}
-@media (max-width:900px){.tk-desk,.tk-facts{grid-template-columns:minmax(0,1fr)}.tk-line text{font-size:26px}.tk-scroll table{font-size:.94rem}.tk-scroll th,.tk-scroll td{padding:.34rem .4rem}.tk-scroll th{white-space:normal}}
+.p-tracktion h1{color:var(--ph)}.p-tracktion h3{font:700 1.2rem/1.3 "Courier Prime",monospace;margin-bottom:.3em}
+.tk-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.4rem,4vw,3rem);align-items:center}.tk-result{margin-top:1.2rem;font-size:1.3rem;line-height:1.4;font-weight:700;color:var(--ph)}
+.project .tk-credit{font-size:1rem;line-height:1.45;max-width:none}.tk-head .tk-credit{margin-top:.6rem}
+.tk-panel{background:#0f120c;border:3px solid #74765a;padding:clamp(1rem,2.6vw,2rem)}
+.tk-line svg{display:block;width:100%;max-width:46rem;height:auto;margin:1.2rem auto 0}.tk-line text{font:500 17px "Martian Mono Variable",monospace;font-stretch:80%;fill:var(--cream)}
+.tk-x{fill:#0f120c;stroke:#cbd68f}.tk-x.on{fill:#4a1d0f;stroke:#e8623a}.tk-train rect{fill:#cfc19a;stroke:#0f120c;stroke-width:2}.tk-line .tk-train text{fill:#1a1511;font-weight:700;font-size:22px}.tk-train.on rect{fill:var(--or)}
+.tk-desk{display:grid;grid-template-columns:7.5rem minmax(0,1fr) minmax(0,1fr);gap:1rem 2rem;align-items:center;margin:1.2rem 0}.tk-desk label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center;font:600 1rem "Martian Mono Variable",monospace;font-stretch:80%}.tk-desk input{width:100%;accent-color:var(--or)}.tk-say{font-weight:700;color:var(--ph)}
+.tk-scroll{overflow-x:auto;margin:1.2rem 0}.tk-scroll table{border-collapse:collapse;width:100%}.tk-scroll th,.tk-scroll td{border:1px solid #74765a;padding:.4rem .7rem;text-align:left}.tk-scroll tr.on{background:#e4d8b6;color:#1a1511}
+.tk-how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2.4rem;margin-top:1rem}.tk-how dt{font-weight:700;color:var(--ph);border-top:2px solid #74765a;padding-top:.5rem}
+.tk-pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3rem);align-items:center}.tk-pair.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);margin-top:1.2rem}.tk-pair.wide+.tk-pair{margin-top:2rem}.tk-pair img{display:block;width:100%;height:auto;border:2px solid #74765a}.tk-pair p+p{margin-top:.8rem}
+.project .tk-eq{background:#0f120c;border-left:5px solid var(--or);padding:.8rem 1rem}
+.tk-limits{padding-left:1.2em;max-width:42em;display:grid;gap:.5rem;margin-bottom:1rem}
+.p-tracktion .tools li{color:var(--ink)}.p-tracktion .gallery img{border-color:#74765a}.tk-facts{display:grid;grid-template-columns:2fr 1fr;gap:2rem}.tk-facts .tools+p{margin-top:.8rem}
+@media (max-width:900px){.tk-head,.tk-desk,.tk-facts,.tk-how,.tk-pair,.tk-pair.wide{grid-template-columns:minmax(0,1fr)}.tk-line text{font-size:26px}.tk-line .tk-train text{font-size:26px}.tk-scroll table{font-size:.94rem}.tk-scroll th,.tk-scroll td{padding:.35rem .3rem}}

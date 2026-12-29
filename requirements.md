@@ -136,7 +136,7 @@ The dates above are examples. Gallery and thumbnail images need alternative text
 - **NFR-03:** All pages shall share one visual theme and design language, as set out in section 6. Custom project pages shall keep the shared navigation, fonts and colours.
 - **NFR-04:** Navigation and scroll animations shall be smooth without significantly affecting performance. Target: 60 frames per second on a mid-range laptop, with off-screen animations paused.
 - **NFR-05:** The website shall be easy to maintain and extend, so projects, entries and features can be added with minimal code changes.
-- **NFR-06 (new):** When the visitor prefers reduced motion, the site shall show finished states instead of animations. The rocket shall appear already landed.
+- **NFR-06 (new):** When the visitor prefers reduced motion, the site shall show finished states instead of animations. The rocket shall appear already landed. A button shall let that visitor turn the animations on, and the site shall remember the choice.
 - **NFR-07 (new):** All controls shall work by keyboard and touch, with visible focus and text contrast that meets WCAG 2.2 AA.
 - **NFR-08 (new):** Text, projects and entries shall be readable if animations fail to load.
 - **NFR-09 (new):** The site shall work in current versions of Chrome, Edge, Firefox and Safari.

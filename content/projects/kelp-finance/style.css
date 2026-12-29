@@ -1,0 +1,13 @@
+.kf-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(1.4rem,4vw,3rem);align-items:center}.kf-head header{container-type:inline-size}.p-kelp-finance h1{font-size:clamp(2.2rem,15.5cqw,5rem)}.kf-head .lead+p{margin-top:1rem}.p-kelp-finance .main-image img{max-height:none;height:auto}
+.p-kelp-finance section>p+p,.p-kelp-finance section>div>p+p{margin-top:.8rem}.p-kelp-finance code{font:700 1em "Courier Prime",monospace;background:#d0bd8c;padding:.1em .35em;white-space:nowrap}
+/* The bench: an entry box above a week of kelp */
+.kf-bench{background:#1f2c2c;color:var(--cream);margin:0 calc(clamp(1.2rem,4vw,3.4rem)*-1);padding:clamp(1.2rem,4vw,3.4rem)}
+.kf-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3rem)}.kf-form label{display:block;font-weight:700;margin-bottom:.4rem}.kf-row{display:flex;gap:6px}
+.kf-row input{flex:1;min-width:0;border:0;background:#eee3c3;color:var(--ink);padding:.7rem .8rem;font:700 1.15rem "Courier Prime",monospace}.kf-keys{margin:.7rem 0 1.2rem;font-size:1rem}.kf-bench h3{margin-bottom:.6rem}.kf-eg{display:flex;flex-wrap:wrap;gap:5px}
+.kf-out ul{list-style:none;display:grid;gap:.6rem}.kf-out li{border-top:1px solid #6b7f7c;padding-top:.5rem}.kf-out b{color:var(--ph)}.kf-out .bad{color:#f5a878}.kf-out small{display:block;font-size:1rem}.kf-out>p{margin-top:.9rem;font-weight:700}.kf-out{min-height:15rem}
+.kf-sea{display:block;width:100%;height:auto;margin:1.2rem 0}.kf-sea text{font:400 16px "Courier Prime",monospace;fill:var(--cream)}.kf-foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+.kf-table{width:100%;margin:1.1rem 0;border-collapse:collapse}.kf-table th,.kf-table td{text-align:left;vertical-align:top;padding:.6rem 1rem .6rem 0;border-bottom:1px solid #a08e66}.kf-table thead th{border-bottom:2px solid var(--ink)}.kf-table td:first-child{width:21em}
+.kf-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(1.4rem,4vw,3rem);align-items:center}.kf-pair img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+.kf-built{border-top:2px solid var(--ink)}.kf-built div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:.2rem 2rem;padding:.6rem 0;border-bottom:1px solid #a08e66}.kf-built dt{font-weight:700}
+.kf-limits{padding-left:1.2em;max-width:42em;display:grid;gap:.5rem}.kf-facts{display:grid;grid-template-columns:2fr 1fr;gap:2rem}.kf-facts .tools+p{margin-top:.8rem}.kf-inv{margin-bottom:1rem}
+@media (max-width:900px){.kf-head,.kf-top,.kf-pair,.kf-facts,.kf-built div{grid-template-columns:minmax(0,1fr)}.kf-table td:first-child{width:46%}.kf-table code{background:none;padding:0;white-space:normal}.kf-sea text{font-size:30px}}

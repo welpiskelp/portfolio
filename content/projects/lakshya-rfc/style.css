@@ -1,0 +1,12 @@
+.lk-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(1.4rem,4vw,3rem);align-items:center}.lk-result{margin-top:1.2rem;font-size:1.3rem;line-height:1.4}.lk-result b{color:#8a3a10}.lk-role{margin-top:.8rem;font-weight:700}.project .lk-small{margin-top:.5rem;font-size:1rem;line-height:1.45}
+.lk-bench{background:#17130f;color:var(--cream);margin:0 calc(clamp(1.2rem,4vw,3.4rem)*-1);padding:clamp(1.2rem,4vw,3.4rem)}
+.lk-sim{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.4rem);align-items:center;margin:1.4rem 0}.lk-sim svg{display:block;width:100%;height:auto;background:#211b14;border:2px solid #6d6350}.lk-sim text{font:500 17px "Martian Mono Variable",monospace;font-stretch:80%;fill:var(--cream)}
+.lk-say{font-weight:700;min-height:7.8em}.lk-sim h3{font:700 1.1rem/1.3 "Courier Prime",monospace;margin:.6rem 0}
+.lk-lamps{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}.lk-lamps li::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.5em;border:2px solid #a99b76;border-radius:50%;vertical-align:-.06em}.lk-lamps .on{font-weight:700}.lk-lamps .on::before{background:var(--or);border-color:#f0a070}
+.lk-lamps .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lk-keys{display:flex;gap:6px;margin-top:1.3rem}.lk-keys button:disabled{opacity:.45;cursor:default}
+.lk-scroll{overflow-x:auto;margin:1.2rem 0}.lk-scroll table{border-collapse:collapse;width:100%}.lk-scroll th,.lk-scroll td{border:1px solid #6d6350;padding:.45rem .7rem;text-align:left;vertical-align:top;line-height:1.4}.lk-scroll tr.on{background:#e4d8b6;color:#1a1511}
+.lk-how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2.4rem;margin-top:1rem}.lk-how dt{font-weight:700;border-top:2px solid var(--ink);padding-top:.5rem}
+.lk-pic{overflow-x:auto;background:#fff;border:2px solid var(--ink);margin-top:1.2rem;padding:.8rem}.lk-pic img{display:block;width:100%;max-width:62rem;min-width:40rem;height:auto;margin:auto}
+.lk-facts{display:grid;grid-template-columns:2fr 1fr;gap:2rem}.lk-facts .tools+p{margin-top:.8rem}
+@media (max-width:900px){.lk-head,.lk-sim,.lk-how,.lk-facts{grid-template-columns:minmax(0,1fr)}.lk-sim text{font-size:28px}.lk-say{min-height:6.2em}.lk-scroll table{font-size:.88rem}.lk-scroll th,.lk-scroll td{padding:.35rem .3rem;hyphens:auto}}

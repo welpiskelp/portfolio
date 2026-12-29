@@ -1,0 +1,32 @@
+<link rel="stylesheet" href="style.css">
+<div class="kf-head"><header><h1>{{title}}</h1><p class="lead">{{description}}</p><p>No account, no cloud and no dependencies. All data stays in one file on your computer.</p></header>{{image}}</div>
+<section><h2>The idea</h2><p>A spending tracker only helps if you keep using it. Kelpfinance makes adding an expense as quick as typing <code>450 f swiggy</code>, and makes the month readable at a glance.</p><p>Each stalk of kelp is a day, and the water level is the daily allowance. Kelp that breaks the surface turns red: that day went over. Heights use a square-root scale, so one expensive day doesn’t flatten the rest.</p></section>
+<section class="kf-bench js-only">
+  <div class="kf-top">
+    <form class="kf-form p-ctl"><h2>Try adding an expense</h2><label for="kf-in">Today’s expenses</label><div class="kf-row"><input id="kf-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" aria-describedby="kf-keys" value="60 t auto, 900 f pizza /rahul /priya"><button>Add</button></div>
+      <p class="kf-keys" id="kf-keys"></p><h3 id="kf-ex">Examples</h3><div class="kf-eg" role="group" aria-labelledby="kf-ex"></div></form>
+    <div class="kf-out" aria-live="polite"><h3>How it was read</h3><ul></ul><p></p></div>
+  </div>
+  <svg class="kf-sea" viewBox="0 0 900 300" role="img"></svg>
+  <div class="kf-foot p-ctl"><p class="note">This is a small copy of the entry box, made for this page. The spending is invented, and nothing you type is saved or sent.</p><button type="button" class="kf-clear">Clear today</button></div>
+</section>
+<section><h2>Adding expenses</h2><p>One line can hold several expenses, and a preview shows how each was read before it is saved.</p>
+  <table class="kf-table"><thead><tr><th scope="col">Type</th><th scope="col">What it does</th></tr></thead><tbody>
+    <tr><td><code>450 f swiggy</code></td><td>₹450 on eating out, noted “swiggy”</td></tr>
+    <tr><td><code>900 f pizza /rahul /priya</code></td><td>Splits the bill equally and tracks what each friend owes</td></tr>
+    <tr><td><code>2500 v hotel #goa</code></td><td>Adds it to the cost of a trip</td></tr>
+    <tr><td><code>+2000 from mum</code></td><td>Records money received</td></tr></tbody></table>
+  <p>It remembers which category goes with a note, so next time <code>450 swiggy</code> is enough.</p></section>
+<section class="kf-pair"><div><h2>Looking back</h2><p>Analytics compares this month with the average of the last three, up to the same day of the month. Trips are shown separately from everyday spending.</p></div><img src="images/analytics.png" loading="lazy" width="2880" height="1800" alt="Analytics screen with four summary tiles, a chart of categories above and below usual, and spending by month"></section>
+<section class="kf-pair"><div><h2>Finding habits</h2><p>The Habits screen looks for patterns, such as spending more just after money arrives. For timing patterns like this one, it shuffles the days 2,000 times and reports the pattern only if chance alone would rarely produce a gap that big (under 5% of the time).</p><p>Sliders show what cutting back in each category would save.</p></div><img src="images/habits.png" loading="lazy" width="2880" height="1800" alt="Habits screen with sliders for six spending categories and suggestions below them"></section>
+<section class="kf-pair"><div><h2>Planning</h2><p>Money can be split using T. Harv Eker’s six-jar method, or planned from payday to payday on the Salary screen.</p></div><img src="images/jars.png" loading="lazy" width="2880" height="1800" alt="Six jars filled to different levels, two of them red because they are over budget"></section>
+<section><h2>How it is built</h2><dl class="kf-built">
+  <div><dt>No dependencies or build step</dt><dd>The server uses only what comes with Node.js, and the page is plain HTML, CSS and JavaScript.</dd></div>
+  <div><dt>Private</dt><dd>The server accepts connections only from the same computer and refuses requests from other websites open in the browser.</dd></div>
+  <div><dt>Exact amounts</dt><dd>Money is stored as whole paise, so totals never pick up rounding errors from decimals.</dd></div>
+  <div><dt>Backed up</dt><dd>Each start saves a dated copy of the data, and the newest 30 are kept.</dd></div>
+  <div><dt>Tested</dt><dd>39 automated tests cover the entry parser, the calculations, the database and the server.</dd></div></dl></section>
+<section><h2>Limits</h2><ul class="kf-limits"><li>It has no login, so it is for one person on one computer and should not be put on a public server.</li><li>It needs Node.js 24 or newer.</li><li>Expenses are typed in by hand. It does not connect to a bank.</li><li>Amounts are in Indian rupees only.</li></ul></section>
+<section class="kf-facts"><div><h2>Built with</h2>{{tools}}<p>Plain JavaScript, Node’s built-in HTTP server and SQLite, hand-drawn SVG charts</p></div><div><h2>Date</h2><p>{{date}}</p></div></section>
+<section><h2>Gallery</h2><p class="kf-inv">The spending shown in these pictures is invented.</p>{{gallery}}</section>
+<script type="module" src="page.js"></script>

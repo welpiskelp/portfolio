@@ -1,0 +1,51 @@
+{
+  "title": "BCMT: Ship-Preserving Satellite Denoising",
+  "description": "Cleans noisy Sentinel-2 satellite images so that small ships can still be detected.",
+  "date": "2026-12-27",
+  "datePlaceholder": true,
+  "tools": [
+    "Python",
+    "PyTorch",
+    "Streamlit"
+  ],
+  "builtWith": "Custom 12-band transformer (0.27M parameters), blind noise estimation, U-Net ship detector",
+  "image": "images/cover.jpg",
+  "imageAlt": "Satellite view of Brest harbour, noisy on the left and restored by BCMT on the right",
+  "gallery": [
+    {
+      "src": "images/gui.png",
+      "alt": "Demo app with a noisy and restored satellite image side by side, scene and noise controls, and quality scores",
+      "caption": "The demo app: pick a scene, add noise, denoise it, compare methods and detect ships.",
+      "placeholder": false
+    },
+    {
+      "src": "images/architecture.png",
+      "alt": "Diagram of the BCMT network, from 12 noisy bands through noise estimation and transformer blocks to 12 restored bands",
+      "caption": "BCMT estimates the noise itself, flags clipped pixels and restores all 12 bands together.",
+      "placeholder": false
+    },
+    {
+      "src": "images/restoration.png",
+      "alt": "Close-up of moored ships in three versions: noisy, restored by BCMT, and clean",
+      "caption": "Moored ships at Brest: noisy input, BCMT output and the clean original.",
+      "placeholder": false
+    },
+    {
+      "src": "images/detection.png",
+      "alt": "Ship detections on noisy, restored and clean images of Brest harbour, marked with coloured rings",
+      "caption": "One example at 10 dB. Green: ship found. Pink: ship missed. Yellow: false alarm.",
+      "placeholder": false
+    },
+    {
+      "src": "images/results.png",
+      "alt": "Line charts of ship recall against false alarms at 10 and 6 dB, with BCMT above the other denoisers and below the clean image",
+      "caption": "Ships found at each false-alarm limit, averaged over 16 scenes.",
+      "placeholder": false
+    }
+  ],
+  "fact": {
+    "label": "Result",
+    "text": "Finds 40% of ships in noisy images, against 25% for the best competing denoiser and 53% on clean images (10 dB noise, 1 false alarm per km² of water)."
+  },
+  "stamp": "Recall 0.40"
+}
